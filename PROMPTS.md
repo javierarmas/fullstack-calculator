@@ -1190,3 +1190,357 @@ Mantén el alcance y las prioridades originales de Sezzle, especialmente correct
 
 Continúa con la Fase 2B.
 ```
+
+## Phase 3 — Frontend
+
+### 6. API commit and responsive calculator interface
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Verify and commit the backend API, build the responsive React presentation, test accessibility and capture the layout for review. Interaction logic and API integration are reserved for Phase 3B.
+
+```text
+He revisado los resultados de la Fase 2B y apruebo la implementación del backend.
+
+Considero satisfactorios los resultados obtenidos, incluyendo la cobertura global del 94.9%, la cobertura de la API del 98.2%, la cobertura matemática del 100% y las verificaciones HTTP realizadas.
+
+Mantendremos la arquitectura actual sin introducir complejidad adicional para alcanzar artificialmente el 100% de cobertura.
+
+==================================================
+1. AUTORIZACIÓN DEL TERCER COMMIT
+==================================================
+
+Autorizo el siguiente commit:
+
+feat: expose calculator REST API with validation and tests
+
+Antes de ejecutarlo:
+
+- Revisa los cambios mediante git diff --cached.
+- Ejecuta git diff --cached --check.
+- Confirma los archivos incluidos.
+- Verifica que PROMPTS.md contenga el prompt original correspondiente a la Fase 2B.
+- Comprueba que no existan credenciales, archivos generados o información privada.
+- Verifica que las pruebas continúen pasando.
+
+Después del commit, muéstrame el hash y el resultado de git status.
+
+No ejecutes git push todavía.
+
+==================================================
+2. AUTORIZACIÓN DE LA FASE 3A — FRONTEND UI
+==================================================
+
+Comenzaremos el desarrollo del frontend utilizando:
+
+- React.
+- TypeScript en strict mode.
+- Vite.
+- CSS moderno.
+- Componentes funcionales.
+- HTML semántico.
+
+Dividiremos la Fase 3 en dos bloques:
+
+FASE 3A:
+Diseño visual, componentes, estructura, responsive y accesibilidad.
+
+FASE 3B:
+Lógica de interacción, integración con la API REST, manejo de estados, errores, pruebas y cobertura.
+
+Por ahora, autorizo exclusivamente la Fase 3A.
+
+==================================================
+3. OBJETIVO DE DISEÑO VISUAL
+==================================================
+
+Quiero que desarrolles una interfaz de calculadora moderna, elegante, minimalista y profesional.
+
+La empresa está evaluando principalmente correctness, clarity and maintainability, pero también quiero que la interfaz demuestre atención al detalle y calidad de producto.
+
+Busca una calidad visual inspirada en productos tecnológicos modernos como Stripe, Linear y Vercel, manteniendo una identidad visual propia.
+
+El resultado debe sentirse como una aplicación cuidadosamente diseñada y terminada.
+
+Evita una apariencia genérica de plantilla o proyecto tutorial.
+
+Prioriza:
+
+- Visual hierarchy.
+- Consistent spacing.
+- Clean typography.
+- Balanced proportions.
+- High-quality interaction states.
+- Subtle shadows.
+- Consistent border radius.
+- Accessibility.
+- Responsive design.
+- Readability.
+- Simplicity.
+
+==================================================
+4. DIRECCIÓN VISUAL
+==================================================
+
+Como punto de partida, considera:
+
+- Fondo general claro y ligeramente grisáceo.
+- Calculadora centrada y visualmente equilibrada.
+- Superficie blanca.
+- Display oscuro con excelente contraste.
+- Color de acento índigo o violeta.
+- Botones numéricos de colores neutros.
+- Operadores visualmente diferenciados.
+- Botón de igualdad con mayor protagonismo visual.
+- Tipografía moderna.
+- Números tabulares.
+- Bordes y sombras sutiles.
+
+Puedes mejorar esta propuesta si encuentras una alternativa visualmente más coherente.
+
+No utilices logos de Sezzle ni reproduzcas su identidad corporativa.
+
+No agregues elementos innecesarios como:
+
+- Navigation bars.
+- Dashboards.
+- Sidebars.
+- Authentication.
+- Marketing sections.
+- Decorative charts.
+- Estadísticas ficticias.
+- Historial persistente.
+- Funcionalidades ajenas al assessment.
+
+La calculadora debe ser el elemento protagonista.
+
+==================================================
+5. COMPONENTES Y ESTRUCTURA
+==================================================
+
+Mantén una estructura sencilla y mantenible.
+
+Considera los siguientes componentes:
+
+- App.tsx
+- Calculator.tsx
+- Display.tsx
+- Keypad.tsx
+
+Puedes incorporar un componente adicional para representar los botones si aporta reutilización y claridad.
+
+Evita componentes innecesarios y abstracciones prematuras.
+
+Separa adecuadamente:
+
+- Presentation.
+- Component composition.
+- Styling.
+- Type definitions.
+
+La lógica de interacción y comunicación HTTP se implementará durante la Fase 3B siguiendo nuestra planificación.
+
+No implementes operaciones matemáticas en el frontend.
+
+No generes resultados matemáticos simulados que puedan confundirse con una integración real.
+
+==================================================
+6. ELEMENTOS DE LA CALCULADORA
+==================================================
+
+La interfaz debe contemplar:
+
+- Display principal para entradas y resultados.
+- Display secundario para mostrar la operación actual.
+- Dígitos del 0 al 9.
+- Decimal point.
+- Addition (+).
+- Subtraction (−).
+- Multiplication (×).
+- Division (÷).
+- Equals (=).
+- Clear (C).
+- Backspace (⌫).
+- Toggle sign (±).
+
+El diseño debe permitir incorporar posteriormente:
+
+- Exponentiation (xʸ).
+- Square Root (√).
+- Percentage (%).
+
+No muestres botones de operaciones opcionales que todavía no estén implementadas.
+
+Diseña la interfaz considerando futuros estados de:
+
+- Initial state.
+- Entering numbers.
+- Selected operator.
+- Loading.
+- Successful result.
+- Validation error.
+- API error.
+
+==================================================
+7. RESPONSIVE DESIGN
+==================================================
+
+El diseño responsive es un requisito obligatorio del assessment.
+
+La calculadora debe funcionar correctamente en:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Verifica como mínimo estas dimensiones:
+
+- 320 px.
+- 375 px.
+- 390 px.
+- 768 px.
+- 1366 px.
+- 1920 px.
+
+Asegúrate de evitar:
+
+- Horizontal scrolling.
+- Overlapping elements.
+- Clipped text.
+- Botones demasiado pequeños.
+- Problemas con resultados numéricos largos.
+- Espaciado inconsistente.
+
+Utiliza CSS Grid, Flexbox y propiedades CSS modernas cuando corresponda.
+
+Implementa un sistema sencillo de variables CSS para colores, espacios, tipografía, sombras y radios de borde.
+
+==================================================
+8. ACCESIBILIDAD Y MICROINTERACCIONES
+==================================================
+
+Utiliza buenas prácticas de accesibilidad:
+
+- Semantic HTML.
+- Native button elements.
+- Accessible labels.
+- Visible keyboard focus.
+- Appropriate color contrast.
+- Logical tab order.
+- Touch-friendly button sizes.
+- Accessible display.
+- Support for prefers-reduced-motion.
+
+Implementa estados visuales coherentes:
+
+- Hover.
+- Active.
+- Focus-visible.
+- Disabled.
+- Selected operator.
+
+Utiliza transiciones breves y discretas.
+
+Evita animaciones excesivas o efectos decorativos que afecten la usabilidad.
+
+==================================================
+9. CALIDAD DEL CÓDIGO
+==================================================
+
+Mantén:
+
+- TypeScript strict mode.
+- Readable component names.
+- Explicit and appropriate prop types.
+- Clean component composition.
+- Consistent CSS naming.
+- Separation of concerns.
+- DRY.
+- KISS.
+- YAGNI.
+
+Evita:
+
+- Overengineering.
+- Unnecessary dependencies.
+- Redux.
+- Component libraries.
+- Inline styles innecesarios.
+- Código duplicado.
+- Uso injustificado de any.
+
+Utiliza las dependencias existentes siempre que sea posible.
+
+==================================================
+10. PRUEBAS Y VERIFICACIÓN VISUAL
+==================================================
+
+Actualiza las pruebas iniciales para comprobar el renderizado de la interfaz y la presencia de los controles principales.
+
+Ejecuta:
+
+- npm test
+- npm run lint
+- npm run build
+
+Cuando tus herramientas lo permitan:
+
+- Inicia el servidor de desarrollo.
+- Inspecciona la interfaz en un navegador real.
+- Verifica el diseño responsive.
+- Obtén capturas de pantalla de escritorio y móvil.
+- Revisa posibles errores visuales.
+- Corrige cualquier problema encontrado.
+
+Si no tienes acceso a un navegador, indícame cómo abrir la aplicación para revisarla personalmente.
+
+No afirmes haber realizado verificaciones visuales que no hayas podido ejecutar.
+
+==================================================
+11. DOCUMENTACIÓN Y MENTORÍA
+==================================================
+
+Actualiza PROMPTS.md con este prompt original.
+
+Explícame brevemente:
+
+- Cómo organizaste los componentes.
+- Cómo utilizaste props y TypeScript.
+- Cómo funciona el layout responsive.
+- Por qué elegiste esta estructura.
+- Cómo se conectará posteriormente la interfaz con el hook useCalculator y el cliente HTTP.
+- Qué decisiones podría tener que defender durante una entrevista técnica.
+
+Mantén todas las explicaciones en español y el código, documentación e interfaz en inglés.
+
+==================================================
+12. FINALIZACIÓN DE LA FASE 3A
+==================================================
+
+Al finalizar:
+
+- Muéstrame la estructura de archivos.
+- Explica las decisiones visuales y técnicas.
+- Presenta los resultados de las verificaciones.
+- Indícame cómo abrir la interfaz en localhost.
+- Muéstrame capturas de pantalla si están disponibles.
+- Indica cualquier limitación pendiente.
+- Propón el siguiente commit:
+
+feat: build responsive calculator interface
+
+Quiero revisar personalmente el resultado visual antes de aprobar ese commit.
+
+No avances todavía a la Fase 3B.
+
+No modifiques la lógica matemática del backend.
+No implementes operaciones opcionales.
+No implementes Docker.
+No ejecutes git push.
+No realices commits adicionales sin mi autorización.
+
+Mantén el alcance y el tiempo recomendado del assessment.
+
+Comienza con el tercer commit autorizado y posteriormente desarrolla la Fase 3A.
+```

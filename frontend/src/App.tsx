@@ -1,8 +1,9 @@
+import Calculator from './components/Calculator'
+
 export default function App() {
   return (
     <main>
-      <h1>Calculator</h1>
-      <p>Project setup is complete. Calculation controls are coming next.</p>
+      <Calculator />
     </main>
   )
 }

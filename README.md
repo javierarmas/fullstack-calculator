@@ -1,6 +1,6 @@
 # Fullstack Calculator
 
-The Go API performs addition, subtraction, multiplication and division. The React and TypeScript frontend currently displays a placeholder page. You can use the API directly or through the Vite development proxy.
+The Go API performs addition, subtraction, multiplication and division. The responsive React and TypeScript interface is ready for visual review. The keypad is a preview. Input handling and API integration are pending, so the display stays at zero. You can use the API directly or through the Vite development proxy.
 
 ## Run locally
 
@@ -21,7 +21,9 @@ npm ci
 npm run dev
 ```
 
-Open [the frontend](http://localhost:5173/) to see the Calculator heading. Vite forwards requests under `/api` to Go. Both the [direct health check](http://127.0.0.1:8080/api/health) and the [proxied health check](http://localhost:5173/api/health) should return HTTP 200 and `{"status":"ok"}`.
+Open [the frontend](http://localhost:5173/) to review the display and keypad. The preview runs independently of Go. Use Tab to check focus order and Shift+Tab to move backward.
+
+With the backend running, Vite forwards requests under `/api` to Go. Both the [direct health check](http://127.0.0.1:8080/api/health) and the [proxied health check](http://localhost:5173/api/health) should return HTTP 200 and `{"status":"ok"}`.
 
 ## API
 
@@ -105,7 +107,7 @@ The endpoint returns an `application/json` object with one `error` string on fai
 | `backend` | `go test ./...` | `go vet ./...`, `go build .` |
 | `frontend` | `npm test` | `npm run lint`, `npm run build` |
 
-Tests cover 94.9% of backend statements, including 100% of the calculator package and 98.2% of the API package. The initial frontend tests cover 33.33% of statements. See the [coverage report](COVERAGE.md) for scope, counts and reproduction steps.
+Tests cover 94.9% of backend statements, including 100% of the calculator package and 98.2% of the API package. The frontend tests check rendering, key labels, tab order and presentation states. The [coverage report](COVERAGE.md) includes the initial frontend baseline from before the UI was built.
 
 ## AI assistance
 
