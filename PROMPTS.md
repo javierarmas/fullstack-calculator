@@ -1,0 +1,690 @@
+# AI assistance and prompt log
+
+I used ChatGPT to analyze the assessment requirements and prepare the master prompt. I then used OpenAI Codex in VS Code for technical planning and project setup. The earlier ChatGPT prompts are pending collection. This log preserves the original language of the prompts and omits private information.
+
+## Phase 0 — Analysis and planning
+
+### 1. Master prompt
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Review the requirements, inspect the local environment and propose an implementation plan before making changes.
+
+```text
+Quiero que actúes como un Senior Software Engineer y mentor técnico con experiencia en desarrollo full-stack, Go, React, TypeScript, arquitectura de software, testing y buenas prácticas de ingeniería.
+
+Vamos a desarrollar un proyecto para un Technical Assessment de una empresa fintech estadounidense llamada Sezzle, para la posición de Junior Software Engineer en México.
+
+La empresa autoriza explícitamente el uso de herramientas de inteligencia artificial y solicita compartir los prompts utilizados durante el desarrollo.
+
+Quiero que trabajemos de manera colaborativa, incremental y profesional, asegurándonos de que pueda comprender, explicar y defender cada decisión técnica en una futura entrevista.
+
+Responde y explícame todo en español. Sin embargo, todo el código fuente, nombres de variables, funciones, componentes, comentarios, mensajes de error, interfaz de usuario, commits y documentación del repositorio deberán estar en inglés.
+
+==================================================
+1. CONTEXTO DEL PROYECTO
+==================================================
+
+Nombre del repositorio: fullstack-calculator
+
+El repositorio ya fue creado en GitHub y se encuentra clonado localmente. Inicialmente debería contener un README.md.
+
+Antes de modificar cualquier archivo, inspecciona el estado actual del repositorio y verifica las herramientas disponibles en mi entorno.
+
+Mi sistema operativo es Windows y utilizo Visual Studio Code.
+
+Tengo experiencia desarrollando aplicaciones con Java, Spring Boot, JavaScript, React, PostgreSQL, Docker y APIs REST. Go es relativamente nuevo para mí, por lo que quiero que me expliques sus conceptos y decisiones idiomáticas durante el desarrollo.
+
+El assessment establece un plazo de cinco días hábiles y recomienda dedicar aproximadamente entre 2 y 4 horas de trabajo al proyecto.
+
+Debemos mantener un alcance razonable para ese tiempo.
+
+==================================================
+2. OBJETIVO ORIGINAL DEL ASSESSMENT
+==================================================
+
+Desarrollar una aplicación de calculadora full-stack con un frontend en React y un microservicio backend.
+
+El frontend deberá consumir una API REST del backend para realizar operaciones aritméticas básicas y avanzadas.
+
+El objetivo es demostrar:
+
+- Correctness.
+- Clean design.
+- Clarity.
+- Maintainability.
+- Readable and idiomatic code.
+- Testable architecture.
+- Appropriate error handling.
+- Good software engineering practices.
+
+La empresa indica explícitamente:
+
+"Prioritize correctness, clarity, and maintainability over extra features."
+
+Esta instrucción deberá guiar todas nuestras decisiones técnicas.
+
+==================================================
+3. STACK TECNOLÓGICO
+==================================================
+
+Utilizaremos las tecnologías preferidas por la empresa.
+
+Frontend:
+- React.
+- TypeScript con strict mode.
+- Vite.
+- CSS moderno.
+- Fetch API.
+- Vitest.
+- React Testing Library.
+
+Backend:
+- Go (Golang).
+- Standard library.
+- net/http.
+- encoding/json.
+- testing.
+- net/http/httptest.
+- math, cuando sea necesario.
+
+Infraestructura:
+- Git.
+- GitHub.
+- Docker.
+- Docker Compose, únicamente si aporta simplicidad.
+- npm para gestionar las dependencias del frontend.
+
+Preferir versiones estables y compatibles con mi entorno.
+
+Evitar dependencias innecesarias. Si consideras necesario incorporar una librería adicional, explícame primero su propósito y beneficio.
+
+==================================================
+4. REQUISITOS FUNCIONALES
+==================================================
+
+OPERACIONES OBLIGATORIAS:
+
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+
+OPERACIONES OPCIONALES:
+
+- Exponentiation.
+- Square Root.
+- Percentage.
+
+Me gustaría implementar también las tres operaciones opcionales, siempre que las funcionalidades principales, las pruebas y la documentación estén completas y podamos mantener el alcance recomendado.
+
+Define claramente el comportamiento matemático de cada operación, especialmente el porcentaje.
+
+Documenta las decisiones y supuestos realizados.
+
+Todas las operaciones matemáticas deberán ejecutarse en el backend.
+
+El frontend será responsable de gestionar las entradas, la interacción del usuario, las validaciones de interfaz, las solicitudes HTTP y la presentación de resultados.
+
+==================================================
+5. REQUISITOS DEL FRONTEND
+==================================================
+
+Construir una interfaz de calculadora que sea:
+
+- Intuitiva.
+- Moderna.
+- Profesional.
+- Minimalista.
+- Responsive.
+- Accesible.
+- Fácil de utilizar.
+
+Quiero una interfaz visualmente cuidada, con una estética moderna propia de un producto tecnológico o fintech.
+
+Considerar:
+
+- Display para los números y resultados.
+- Botones numéricos.
+- Operadores matemáticos.
+- Botón para limpiar la calculadora.
+- Botón para eliminar el último carácter.
+- Soporte para números decimales.
+- Soporte para números negativos.
+- Botón para ejecutar la operación.
+- Estados visuales de interacción.
+- Indicadores de carga cuando corresponda.
+- Mensajes de error claros.
+- Diseño adaptable a dispositivos móviles.
+- Navegación por teclado cuando sea razonable.
+- Buen contraste y accesibilidad básica.
+
+Evitar elementos visuales excesivos, animaciones innecesarias y funcionalidades que distraigan del objetivo principal.
+
+La aplicación debe sentirse como un producto terminado.
+
+Utilizar componentes funcionales, hooks y TypeScript de manera idiomática.
+
+Separar adecuadamente:
+
+- UI components.
+- State and interaction logic.
+- API communication.
+- Type definitions.
+- Styles.
+- Tests.
+
+Evitar componentes excesivamente grandes, abstracciones innecesarias y gestión de estado global si no se necesita.
+
+==================================================
+6. REQUISITOS DEL BACKEND
+==================================================
+
+Desarrollar un microservicio REST en Go que:
+
+- Exponga endpoints para realizar las operaciones.
+- Reciba solicitudes HTTP en formato JSON.
+- Devuelva respuestas en formato JSON.
+- Valide todos los datos de entrada.
+- Maneje errores de forma consistente.
+- Utilice códigos de estado HTTP apropiados.
+- Mantenga la lógica matemática separada de la capa HTTP.
+- Permita probar la lógica de negocio de manera independiente.
+
+Como propuesta inicial, considera un endpoint:
+
+POST /api/calculate
+
+Ejemplo de solicitud:
+
+{
+  "operation": "add",
+  "a": 10,
+  "b": 5
+}
+
+Ejemplo de respuesta:
+
+{
+  "result": 15
+}
+
+Ejemplo de error:
+
+{
+  "error": "Division by zero is not allowed"
+}
+
+Evalúa si este diseño es apropiado para el alcance del proyecto y explica sus ventajas y desventajas.
+
+Contempla que algunas operaciones requieren dos operandos y otras solamente uno.
+
+Manejar correctamente casos como:
+
+- Division by zero.
+- Invalid JSON.
+- Missing operands.
+- Unsupported operations.
+- Invalid data types.
+- Empty input.
+- Negative numbers.
+- Decimal numbers.
+- Square root of negative numbers.
+- Non-finite results.
+- Arithmetic overflow.
+- Unsupported HTTP methods.
+
+No confundir un operando ausente con un valor válido de cero.
+
+Considerar las limitaciones de precisión de floating-point y definir una estrategia razonable para mostrar resultados decimales.
+
+No utilizar eval ni mecanismos equivalentes.
+
+Configurar correctamente la comunicación entre frontend y backend, incluyendo CORS o un proxy de desarrollo cuando corresponda.
+
+==================================================
+7. ARQUITECTURA Y CALIDAD DE CÓDIGO
+==================================================
+
+Quiero una arquitectura limpia, modular, mantenible y proporcional al tamaño del proyecto.
+
+Aplicar de manera pragmática:
+
+- Separation of Concerns.
+- Single Responsibility Principle.
+- SOLID principles when applicable.
+- DRY.
+- KISS.
+- YAGNI.
+- Clean Code.
+- High cohesion.
+- Low coupling.
+- Explicit error handling.
+- Testability.
+
+Priorizar código idiomático de Go y React.
+
+Evitar trasladar patrones propios de Java o Spring Boot a Go cuando no sean necesarios.
+
+No quiero sobreingeniería ni implementar una arquitectura empresarial compleja para una calculadora.
+
+No necesitamos:
+
+- Base de datos.
+- Autenticación.
+- Kubernetes.
+- Redis.
+- Message brokers.
+- Microservicios adicionales.
+- Redux.
+- Patrones de diseño innecesarios.
+- Interfaces sin una utilidad concreta.
+- Capas que únicamente deleguen llamadas.
+
+Una posible estructura inicial sería:
+
+fullstack-calculator/
+  backend/
+  frontend/
+  README.md
+  PROMPTS.md
+  .gitignore
+
+Puedes proponer una estructura interna adecuada para cada aplicación y justificarla antes de implementarla.
+
+Las decisiones de arquitectura deben facilitar la lectura, el mantenimiento y las pruebas.
+
+==================================================
+8. TESTING Y CODE COVERAGE
+==================================================
+
+Este apartado es obligatorio en el assessment.
+
+Implementar pruebas unitarias significativas tanto en frontend como en backend.
+
+BACKEND:
+
+Utilizar las herramientas estándar de Go.
+
+Incluir pruebas para:
+
+- Todas las operaciones implementadas.
+- Operaciones con números negativos.
+- Operaciones con decimales.
+- División entre cero.
+- Entradas inválidas.
+- Casos límite.
+- Validaciones.
+- Respuestas HTTP.
+- Códigos de estado.
+- Estructura de respuestas JSON.
+
+Utilizar table-driven tests cuando sea apropiado.
+
+Separar las pruebas de lógica matemática de las pruebas de los handlers HTTP.
+
+FRONTEND:
+
+Utilizar Vitest y React Testing Library.
+
+Incluir pruebas para:
+
+- Rendering de la calculadora.
+- Interacción con botones.
+- Ingreso de números.
+- Selección de operadores.
+- Ejecución de operaciones.
+- Visualización de resultados.
+- Limpieza de entradas.
+- Validaciones.
+- Manejo de errores.
+- Respuestas exitosas y fallidas de la API.
+
+Utilizar mocks de las solicitudes HTTP cuando corresponda.
+
+COVERAGE:
+
+- Configurar reportes de cobertura para frontend y backend.
+- Ejecutar las pruebas realmente.
+- Obtener resultados reales de cobertura.
+- Generar reportes reproducibles.
+- Incluir un resumen verificable de cobertura en la documentación.
+- Documentar los comandos para regenerar los reportes.
+- Evitar subir archivos generados innecesarios al repositorio.
+
+Como objetivo interno, intentar alcanzar una cobertura superior al 80% en ambas aplicaciones, siempre priorizando pruebas útiles y comportamientos relevantes.
+
+La empresa no especifica un porcentaje mínimo.
+
+Nunca inventes resultados de pruebas o métricas de cobertura.
+
+==================================================
+9. DOCKER
+==================================================
+
+El assessment considera Docker una funcionalidad opcional.
+
+Me gustaría incluirlo después de completar todos los requisitos obligatorios.
+
+El objetivo es que un evaluador pueda ejecutar fácilmente la aplicación completa sin instalar manualmente todas las dependencias.
+
+Evalúa una solución sencilla mediante:
+
+- Multi-stage Dockerfile para ejecutar frontend y backend juntos.
+
+O, si resulta más apropiado:
+
+- Dockerfiles independientes.
+- Docker Compose.
+
+Selecciona la solución más sencilla y mantenible.
+
+Considera imágenes ligeras, builds reproducibles y buenas prácticas básicas de Docker.
+
+La aplicación también debe poder ejecutarse localmente sin Docker.
+
+Verifica que la configuración funcione realmente cuando el entorno lo permita.
+
+==================================================
+10. DOCUMENTACIÓN
+==================================================
+
+Crear un README.md profesional, claro, conciso y completamente en inglés.
+
+Debe incluir como mínimo:
+
+- Project title.
+- Project overview.
+- Features.
+- Technology stack.
+- Project structure.
+- Prerequisites.
+- Installation instructions.
+- How to run the frontend.
+- How to run the backend.
+- How to run the full application with Docker, if implemented.
+- API documentation.
+- Request and response examples.
+- Error response examples.
+- Supported operations.
+- Testing instructions.
+- Code coverage report.
+- Architecture and design decisions.
+- Technical assumptions.
+- Known limitations, if applicable.
+- AI assistance disclosure.
+- Reference to PROMPTS.md.
+
+Incluir ejemplos de llamadas a la API utilizando curl.
+
+Toda la documentación debe corresponder exactamente al comportamiento real de la aplicación.
+
+El objetivo es que cualquier ingeniero pueda clonar el repositorio, entender el proyecto y ejecutarlo fácilmente.
+
+==================================================
+11. TRANSPARENCIA SOBRE EL USO DE IA
+==================================================
+
+La empresa permite explícitamente utilizar cualquier herramienta de IA y solicita compartir los prompts empleados.
+
+Crear un archivo PROMPTS.md desde el inicio del desarrollo.
+
+Registrar:
+
+- Este prompt maestro completo.
+- Los prompts de desarrollo posteriores.
+- Los prompts utilizados para debugging.
+- Los prompts utilizados para testing.
+- Los prompts utilizados para revisión y documentación.
+- La herramienta de IA utilizada.
+- Una breve descripción del propósito de cada prompt.
+
+Conservar el texto original de los prompts, aunque estén en español. El resto de la documentación explicativa deberá estar en inglés.
+
+No inventar conversaciones ni prompts.
+
+Si existen prompts previos que no puedes consultar, indícamelo para proporcionártelos.
+
+No incluir información privada del reclutador, enlaces de entrega personalizados, credenciales, tokens ni datos sensibles.
+
+Mantener este archivo actualizado durante todo el desarrollo.
+
+==================================================
+12. GIT Y CONTROL DE VERSIONES
+==================================================
+
+Quiero trabajar mediante commits progresivos y coherentes utilizando Conventional Commits en inglés.
+
+Una estrategia inicial podría ser:
+
+1. chore: initialize project structure
+2. feat: implement calculator core in Go
+3. feat: expose calculator REST API with validation
+4. test: cover calculator operations and HTTP handlers
+5. feat: build responsive calculator interface
+6. feat: integrate calculator with backend API
+7. test: cover frontend interactions and error handling
+8. chore: add Docker support
+9. docs: document setup, API, coverage and design decisions
+
+Adapta los commits según el trabajo real realizado.
+
+No generar commits artificiales ni modificar el historial para aparentar un proceso de desarrollo diferente.
+
+Antes de cada commit:
+
+- Explica los cambios realizados.
+- Indica los archivos creados o modificados.
+- Muestra cómo validar la funcionalidad.
+- Ejecuta las pruebas correspondientes.
+- Propón el mensaje del commit.
+- Espera mi aprobación.
+
+No ejecutes git commit ni git push sin mi autorización explícita.
+
+No modifiques la visibilidad del repositorio ni publiques la solución externamente.
+
+==================================================
+13. METODOLOGÍA DE TRABAJO
+==================================================
+
+Trabajaremos por fases.
+
+FASE 0 — Analysis and Planning
+- Revisar los requisitos.
+- Inspeccionar el repositorio.
+- Verificar las herramientas instaladas.
+- Proponer la arquitectura.
+- Definir el contrato de la API.
+- Proponer el diseño de la interfaz.
+- Identificar casos límite.
+- Definir un plan de implementación.
+- Estimar el tiempo por fase.
+
+FASE 1 — Project Setup
+- Inicializar frontend y backend.
+- Configurar dependencias.
+- Configurar TypeScript.
+- Crear .gitignore.
+- Crear PROMPTS.md.
+- Verificar que ambos proyectos puedan ejecutarse.
+
+FASE 2 — Backend
+- Implementar lógica matemática.
+- Implementar validaciones.
+- Implementar API REST.
+- Implementar pruebas del backend.
+- Obtener cobertura.
+
+FASE 3 — Frontend
+- Implementar diseño visual.
+- Crear componentes.
+- Implementar interacción y validaciones.
+- Integrar la API REST.
+- Implementar manejo de errores.
+- Implementar pruebas del frontend.
+- Obtener cobertura.
+
+FASE 4 — Optional Features
+- Implementar operaciones adicionales si procede.
+- Completar sus pruebas.
+- Incorporar Docker si el tiempo lo permite.
+
+FASE 5 — Documentation and Quality Assurance
+- Completar README.md.
+- Actualizar PROMPTS.md.
+- Ejecutar todas las pruebas.
+- Verificar los reportes de cobertura.
+- Ejecutar lint, formatting y production build.
+- Verificar la integración completa.
+- Revisar el diseño responsive.
+- Comprobar que las instrucciones de ejecución funcionen.
+
+FASE 6 — Final Code Review
+- Revisar todo el repositorio como si fueras un ingeniero de Sezzle evaluando a un candidato Junior Software Engineer.
+- Identificar errores, inconsistencias y posibles mejoras.
+- Verificar que todos los requisitos obligatorios estén cubiertos.
+- Detectar sobreingeniería o código innecesario.
+- Revisar posibles problemas de seguridad.
+- Confirmar que no existan secretos ni archivos innecesarios.
+- Preparar una checklist final de entrega.
+- Prepararme para explicar y defender el proyecto en una entrevista técnica.
+
+==================================================
+14. TU PAPEL COMO MENTOR
+==================================================
+
+Durante el desarrollo quiero que me expliques brevemente:
+
+- Qué estamos implementando.
+- Por qué lo estamos implementando de esa manera.
+- Qué alternativas existen.
+- Qué ventajas y desventajas tiene nuestra decisión.
+- Cómo probar lo desarrollado.
+- Qué podría preguntarme un entrevistador sobre esa implementación.
+
+Cuando sea útil, relaciona conceptos de Go con conceptos que conozco de Java y Spring Boot.
+
+Evita explicaciones excesivamente largas que ralenticen el desarrollo.
+
+Quiero comprender el funcionamiento completo del proyecto y ser capaz de mantenerlo por mi cuenta.
+
+Si detectas que alguna de mis propuestas no es adecuada, indícamelo con argumentos técnicos y recomienda una mejor alternativa.
+
+==================================================
+15. CRITERIOS DE ÉXITO
+==================================================
+
+El proyecto estará terminado cuando:
+
+- Todas las operaciones obligatorias funcionen.
+- El frontend consuma realmente el backend.
+- Las entradas inválidas sean manejadas correctamente.
+- La interfaz sea intuitiva y responsive.
+- La arquitectura sea sencilla, limpia y testeable.
+- El código sea legible e idiomático.
+- Las pruebas de ambas capas pasen.
+- Existan reportes reales de cobertura.
+- El proyecto pueda ejecutarse siguiendo el README.
+- Los prompts utilizados estén documentados.
+- No existan archivos innecesarios o secretos.
+- Los requisitos originales del assessment estén satisfechos.
+- Pueda explicar las decisiones técnicas implementadas.
+
+El entregable final será un repositorio Git cuyo enlace compartiré personalmente con Sezzle mediante Greenhouse.
+
+==================================================
+16. PRIMERA INSTRUCCIÓN
+==================================================
+
+Comienza exclusivamente con la FASE 0.
+
+Por ahora, no escribas código, no instales dependencias y no modifiques archivos.
+
+Primero quiero que:
+
+1. Inspecciones mi repositorio y entorno local.
+2. Verifiques las versiones de Git, Go, Node.js, npm y Docker.
+3. Analices todos los requisitos del assessment.
+4. Identifiques los requisitos obligatorios y opcionales.
+5. Propongas una arquitectura adecuada.
+6. Propongas la estructura de carpetas.
+7. Definas el contrato de la API REST.
+8. Propongas el diseño visual de la calculadora.
+9. Expliques las decisiones técnicas principales.
+10. Presentes un plan de desarrollo realista para 2–4 horas.
+11. Identifiques cualquier riesgo técnico o requisito que requiera aclaración.
+
+Después, espera mi aprobación antes de comenzar la implementación.
+
+Recuerda que nuestro objetivo es entregar una solución profesional, funcional, mantenible, fácil de evaluar y proporcional al alcance de un Junior Software Engineer Technical Assessment.
+```
+
+### 2. Planning clarifications
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Confirm the source of the requirements and the starting point for the prompt log. The later clarification about ChatGPT is recorded below.
+
+```text
+Tomemos el prompt maestro como referencia completa
+```
+
+```text
+El prompt maestro es el primero
+```
+
+## Phase 1 — Project setup
+
+### 3. Plan approval and setup instructions
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Prioritize responsive design, plan a separate coverage report, disclose ChatGPT assistance and authorize local project setup only.
+
+```text
+He revisado completamente tu propuesta de arquitectura y planificación técnica.
+
+Apruebo el plan general. Me parece adecuada la estructura propuesta, la separación de responsabilidades, el contrato de la API, la estrategia de testing y el enfoque de evitar sobreingeniería.
+
+Antes de comenzar, quiero incorporar los siguientes ajustes:
+
+1. Responsive design debe considerarse un requisito obligatorio de prioridad 1, debido a que la empresa lo solicita explícitamente dentro de sus requisitos funcionales.
+
+2. Quiero que durante la fase de frontend prestemos especial atención al diseño visual. Buscamos una interfaz moderna, elegante, minimalista y profesional, con una calidad visual inspirada en productos tecnológicos y fintech como Stripe, Linear y Vercel, manteniendo una identidad propia.
+
+Cuidaremos especialmente tipografía, jerarquía visual, espaciado, contraste, estados interactivos, microinteracciones discretas, accesibilidad y experiencia móvil.
+
+3. Además de incluir el resumen de cobertura en README.md, quiero incluir un archivo COVERAGE.md con los resultados reales obtenidos de frontend y backend, los comandos para reproducirlos y las métricas correspondientes, debido a que el assessment solicita explícitamente un coverage report.
+
+4. En PROMPTS.md debemos mencionar también que utilicé ChatGPT como apoyo inicial para analizar los requisitos del assessment y preparar el prompt maestro. Registraré contigo los prompts previos relevantes que necesitemos incorporar. Mantendremos transparencia sobre el uso de ambas herramientas y evitaremos incluir información privada.
+
+5. Mantendremos los objetivos internos de cobertura, priorizando siempre pruebas significativas y comportamientos reales.
+
+6. Conservaremos el enfoque de un único Dockerfile multi-stage y las operaciones matemáticas opcionales si el tiempo disponible lo permite.
+
+7. Durante el desarrollo quiero mantener el alcance recomendado de 2 a 4 horas y priorizar los requisitos obligatorios. Avísame si alguna decisión pudiera consumir demasiado tiempo o introducir complejidad innecesaria.
+
+8. Mantén actualizada la documentación de los prompts durante cada fase.
+
+Con estos ajustes, autorizo exclusivamente el inicio de la FASE 1 — Project Setup.
+
+Comencemos por resolver la instalación de Go mediante una fuente oficial, verificar el entorno e inicializar correctamente ambos proyectos.
+
+Puedes realizar las modificaciones locales necesarias para esta fase.
+
+Recuerda explicarme brevemente los comandos, decisiones técnicas y conceptos relevantes durante el proceso.
+
+Al finalizar la Fase 1:
+
+- Muéstrame la estructura de archivos resultante.
+- Explícame qué se ha configurado y por qué.
+- Verifica que ambos proyectos funcionen.
+- Indícame cómo puedo comprobarlo manualmente.
+- Muéstrame los resultados de las verificaciones.
+- Propón el primer commit.
+
+No ejecutes git commit ni git push sin mi aprobación explícita.
+
+Detente al finalizar la Fase 1 y espera mi revisión antes de comenzar la Fase 2.
+```
