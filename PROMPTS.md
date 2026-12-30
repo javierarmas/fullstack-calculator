@@ -1,6 +1,6 @@
 # AI assistance and prompt log
 
-I used ChatGPT to analyze the assessment requirements and prepare the master prompt. I then used OpenAI Codex in VS Code for technical planning and project setup. The earlier ChatGPT prompts are pending collection. This log preserves the original language of the prompts and omits private information.
+I used ChatGPT to analyze the assessment requirements and prepare the master prompt. I then used OpenAI Codex in VS Code for technical planning, setup, implementation, testing and documentation. The earlier ChatGPT prompts are pending collection. This log preserves the original language of the prompts and omits private information.
 
 ## Phase 0 — Analysis and planning
 
@@ -687,4 +687,258 @@ Al finalizar la Fase 1:
 No ejecutes git commit ni git push sin mi aprobación explícita.
 
 Detente al finalizar la Fase 1 y espera mi revisión antes de comenzar la Fase 2.
+```
+
+## Phase 2 — Backend
+
+### 4. Project setup commit and calculator logic
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Verify the environment, authorize the local setup commit and define the backend requirements. The first review covers arithmetic and its unit tests before HTTP integration.
+
+```text
+He revisado los resultados de la Fase 1 y apruebo la configuración inicial del proyecto.
+
+Ya he liberado espacio en mi computadora y actualmente tengo aproximadamente 14 GB disponibles en la unidad C:.
+
+Antes de continuar, verifica nuevamente el espacio disponible y comprueba que Go esté disponible correctamente desde la terminal.
+
+No elimines archivos personales ni realices tareas de limpieza del sistema.
+
+==================================================
+1. AUTORIZACIÓN DEL PRIMER COMMIT
+==================================================
+
+Autorizo el primer commit con el siguiente mensaje:
+
+chore: initialize Go backend and React TypeScript frontend
+
+Antes de ejecutarlo:
+
+- Revisa los archivos incluidos en staging.
+- Verifica que no existan credenciales, información privada, dependencias instaladas, archivos generados o configuraciones locales innecesarias.
+- Comprueba que el .gitignore esté funcionando correctamente.
+- Revisa los cambios mediante git diff --cached.
+
+Después del commit, verifica git status y muéstrame el hash correspondiente.
+
+No ejecutes git push todavía.
+
+==================================================
+2. AUTORIZACIÓN DE LA FASE 2 — BACKEND
+==================================================
+
+Autorizo el inicio de la Fase 2.
+
+Implementaremos el backend siguiendo la arquitectura y el contrato de API aprobados durante la planificación.
+
+Mantén como prioridades:
+
+- Correctness.
+- Clarity.
+- Maintainability.
+- Clean and idiomatic Go code.
+- Separation of concerns.
+- Testable architecture.
+- Simplicity.
+
+Evita la sobreingeniería y mantén el alcance proporcional al assessment.
+
+==================================================
+3. IMPLEMENTACIÓN DEL BACKEND
+==================================================
+
+Utiliza la estructura previamente acordada:
+
+backend/
+├── go.mod
+├── main.go
+├── main_test.go
+└── internal/
+    ├── calculator/
+    │   ├── calculator.go
+    │   └── calculator_test.go
+    └── api/
+        ├── handler.go
+        └── handler_test.go
+
+Implementa las cuatro operaciones obligatorias:
+
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+
+Mantén la lógica matemática completamente independiente de la capa HTTP.
+
+Utiliza exclusivamente la biblioteca estándar de Go, salvo que exista una justificación técnica importante para incorporar una dependencia.
+
+Conserva el endpoint existente:
+
+GET /api/health
+
+Implementa el endpoint acordado:
+
+POST /api/calculate
+
+Ejemplo de solicitud:
+
+{
+  "operation": "add",
+  "a": 10,
+  "b": 5
+}
+
+Ejemplo de respuesta:
+
+{
+  "result": 15
+}
+
+Ejemplo de error:
+
+{
+  "error": "Division by zero is not allowed"
+}
+
+Respeta el contrato HTTP y las decisiones técnicas establecidas durante la Fase 0.
+
+==================================================
+4. VALIDACIONES Y MANEJO DE ERRORES
+==================================================
+
+Contempla los siguientes escenarios:
+
+- Division by zero.
+- Invalid JSON.
+- Empty request body.
+- Missing operands.
+- Null operands.
+- Unsupported operations.
+- Incorrect data types.
+- Unexpected JSON fields.
+- Negative numbers.
+- Decimal numbers.
+- Zero as a valid operand.
+- Floating-point precision.
+- Arithmetic overflow.
+- Non-finite results.
+- Unsupported HTTP methods.
+- Invalid Content-Type.
+- Multiple JSON objects in a single request.
+- Request body size limitations.
+
+Utiliza punteros numéricos en los DTO de entrada cuando corresponda para distinguir operandos ausentes de valores válidos de cero.
+
+Mantén respuestas JSON consistentes y códigos de estado HTTP apropiados.
+
+Recuerda que durante la futura fase de Docker necesitaremos configurar la dirección de escucha del servidor para permitir el acceso desde fuera del contenedor.
+
+==================================================
+5. UNIT TESTING Y COVERAGE
+==================================================
+
+Implementa pruebas significativas utilizando:
+
+- testing.
+- net/http/httptest.
+- Table-driven tests.
+
+Separa las pruebas de lógica matemática de las pruebas de handlers HTTP.
+
+Incluye escenarios exitosos, errores y casos límite.
+
+Ejecuta las siguientes verificaciones desde backend:
+
+- gofmt -l .
+- go test ./...
+- go test ./... -coverprofile=coverage.out
+- go tool cover -func=coverage.out
+- go tool cover -html=coverage.out -o coverage.html
+- go vet ./...
+- go build ./...
+
+Realiza también solicitudes HTTP reales para comprobar el funcionamiento de la API.
+
+Mantén nuestro objetivo interno superior al 80% de cobertura, procurando alcanzar una cobertura cercana al 100% en la lógica matemática cuando sea razonable.
+
+Prioriza siempre pruebas útiles y comportamientos reales.
+
+No excluyas código artificialmente para incrementar la cobertura.
+
+Actualiza COVERAGE.md con los resultados reales obtenidos.
+
+==================================================
+6. METODOLOGÍA DE DESARROLLO Y APRENDIZAJE
+==================================================
+
+Recuerda que tengo experiencia en Java y Spring Boot, pero Go es relativamente nuevo para mí.
+
+Durante esta fase quiero que me expliques brevemente los conceptos relacionados con:
+
+- Packages.
+- Structs.
+- Pointers.
+- Functions.
+- Explicit error handling.
+- Multiple return values.
+- JSON serialization and deserialization.
+- HTTP handlers.
+- Table-driven tests.
+- Dependency management.
+- Separation of concerns.
+
+Cuando sea útil, relaciona estos conceptos con sus equivalentes en Java y Spring Boot.
+
+Explícame las decisiones técnicas importantes y qué podría preguntarme un entrevistador sobre ellas.
+
+Mantén las explicaciones concisas para respetar el tiempo recomendado del assessment.
+
+==================================================
+7. DOCUMENTACIÓN Y CONTROL DE VERSIONES
+==================================================
+
+Actualiza PROMPTS.md con este prompt y los prompts posteriores relevantes.
+
+Mantén toda la documentación y el código en inglés, excepto los prompts originales y nuestras explicaciones en español.
+
+Respeta la estrategia de commits acordada.
+
+Para esta fase tenemos previstos los siguientes commits:
+
+1. feat: implement calculator operations with unit tests
+
+2. feat: expose calculator REST API with validation and tests
+
+Después de implementar cada bloque funcional:
+
+- Explícame los cambios realizados.
+- Muéstrame los archivos creados o modificados.
+- Indícame cómo probarlos manualmente.
+- Presenta los resultados de las verificaciones.
+- Indica la cobertura obtenida.
+- Propón el mensaje del commit correspondiente.
+
+Espera mi aprobación antes de realizar cada commit adicional.
+
+==================================================
+8. ALCANCE Y RESTRICCIONES
+==================================================
+
+Por ahora:
+
+- No implementes las operaciones matemáticas opcionales.
+- No avances al desarrollo del frontend.
+- No implementes Docker todavía.
+- No ejecutes git push.
+- No modifiques la visibilidad del repositorio.
+- No introduzcas funcionalidades fuera del alcance.
+- No agregues abstracciones innecesarias.
+
+Recuerda que Sezzle solicita dedicar aproximadamente entre 2 y 4 horas al assessment y priorizar correctness, clarity and maintainability over extra features.
+
+Comienza verificando el entorno, ejecuta el primer commit autorizado de la Fase 1 y continúa con el primer bloque de la Fase 2 correspondiente a la lógica matemática y sus pruebas unitarias.
+
+Detente antes de realizar el siguiente commit para que pueda revisar y aprobar los cambios.
 ```

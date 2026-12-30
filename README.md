@@ -1,6 +1,12 @@
 # Fullstack Calculator
 
-This project pairs a React and TypeScript frontend with a Go HTTP server. The current setup includes a placeholder page, a health check and automated smoke tests. Arithmetic operations and calculator controls are pending.
+This project pairs a React and TypeScript frontend with a Go HTTP server. The Go `internal/calculator` package supports addition, subtraction, multiplication and division. The server currently exposes only the health check. The calculation endpoint and interactive controls are pending.
+
+## Arithmetic
+
+`calculator.Calculate(operation, a, b)` accepts `add`, `subtract`, `multiply` or `divide` and two finite `float64` operands. It returns a result and an error. Check the error before using the result. An unsupported operation, division by zero, a non-finite operand or a non-finite result produces an error.
+
+The calculator preserves Go's floating-point precision without rounding for display. Decimal inputs such as 0.1 and 0.2 can introduce small representation errors. Run `go test -v ./internal/calculator` from `backend` to see the arithmetic cases.
 
 ## Run locally
 
@@ -30,8 +36,8 @@ Open [the frontend](http://localhost:5173/) to see the Calculator heading. Vite 
 | `backend` | `go test ./...` | `go vet ./...`, `go build .` |
 | `frontend` | `npm test` | `npm run lint`, `npm run build` |
 
-The setup tests cover 62.5% of backend statements and 33.33% of frontend statements. See the [coverage report](COVERAGE.md) for scope, counts and reproduction steps.
+Tests cover 87.0% of backend statements, including 100% of the calculator package, and 33.33% of frontend statements. See the [coverage report](COVERAGE.md) for scope, counts and reproduction steps.
 
 ## AI assistance
 
-I used ChatGPT for requirements analysis and OpenAI Codex for planning and setup. The [prompt log](PROMPTS.md) records the available prompts in their original language.
+I used ChatGPT for requirements analysis and OpenAI Codex for planning, setup, implementation, testing and documentation. The [prompt log](PROMPTS.md) records the available prompts in their original language.
