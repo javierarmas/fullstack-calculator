@@ -1,20 +1,25 @@
 # Coverage report
 
-## Arithmetic and project setup
+## Backend API and frontend setup
 
-The Go suite covers 27 arithmetic cases and the health endpoint. The calculator tests exercise all four operations, decimal precision, signed zero, unsupported operations, non-finite inputs and overflow. The HTTP test exercises the health handler in memory. The frontend figures come from the initial React placeholder test, which checks the accessible heading in jsdom.
+The Go suite includes 27 arithmetic cases and HTTP tests for both routes. The handler tests use `net/http/httptest` to check response bodies, status codes, headers, request validation, the 4096-byte limit and domain errors. A separate test checks that unexpected errors produce a generic HTTP 500 message. The frontend figures come from the initial React placeholder test, which checks the accessible heading in jsdom.
 
 | Application | Metric | Covered | Total | Coverage |
 | --- | --- | ---: | ---: | ---: |
-| Go overall | Statements | 20 | 23 | 87.0% |
+| Go overall | Statements | 75 | 79 | 94.9% |
+| Go · `internal/api` | Statements | 56 | 57 | 98.2% |
 | Go · `internal/calculator` | Statements | 15 | 15 | 100% |
-| Go · `main` package | Statements | 5 | 8 | 62.5% |
+| Go · `main` package | Statements | 4 | 7 | 57.1% |
 | React | Statements | 1 | 3 | 33.33% |
 | React | Lines | 1 | 3 | 33.33% |
 | React | Functions | 1 | 1 | 100% |
 | React | Branches | 0 | 0 | N/A |
 
-The Go total includes both packages. The three uncovered statements start the server in `main()`. Vitest displays 100% for zero branches, which is marked N/A above. Both application entry points are included in the totals.
+The Go total includes all three packages. The four uncovered statements start the server in `main()` and log a failed response write in `writeJSON`. Vitest displays 100% for zero branches, which is marked N/A above. Both application entry points are included in the totals.
+
+## Live HTTP checks
+
+The same 13 scenarios passed against Go on port 8080 and through Vite on port 5173. They covered health, the four operations, division by zero, overflow, a null operand, multiple objects, an unsupported method, an incorrect media type and requests of 4096 and 4097 bytes. These checks ran separately from the unit coverage measurement.
 
 ## Reproduce the results
 

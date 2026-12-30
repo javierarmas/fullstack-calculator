@@ -942,3 +942,251 @@ Comienza verificando el entorno, ejecuta el primer commit autorizado de la Fase 
 
 Detente antes de realizar el siguiente commit para que pueda revisar y aprobar los cambios.
 ```
+
+### 5. Arithmetic commit and REST API
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Review and commit the calculator logic, expose the calculation endpoint, validate its HTTP contract and verify the backend directly and through Vite.
+
+```text
+He revisado los resultados de la Fase 2A y apruebo la implementación de la lógica matemática, su arquitectura y las pruebas unitarias realizadas.
+
+Me parece acertado mantener una implementación sencilla mediante funciones, sentinel errors, table-driven tests y separación de responsabilidades.
+
+==================================================
+1. AUTORIZACIÓN DEL SEGUNDO COMMIT
+==================================================
+
+Autorizo el siguiente commit:
+
+feat: implement calculator operations with unit tests
+
+Antes de ejecutarlo:
+
+- Revisa los archivos incluidos en staging.
+- Ejecuta git diff --cached --check.
+- Confirma que únicamente se incluyan los cambios correspondientes a este bloque.
+- Verifica que PROMPTS.md mantenga los prompts originales completos.
+- Confirma que no existan archivos generados, credenciales ni información privada.
+
+Después del commit, muéstrame el hash y el resultado de git status.
+
+No ejecutes git push todavía.
+
+==================================================
+2. AUTORIZACIÓN DE LA FASE 2B — REST API
+==================================================
+
+Autorizo el inicio del segundo bloque de la Fase 2, correspondiente al desarrollo de la API REST, validaciones y pruebas HTTP.
+
+Implementa el contrato aprobado durante la planificación.
+
+Mantén la estructura:
+
+backend/
+├── go.mod
+├── main.go
+├── main_test.go
+└── internal/
+    ├── calculator/
+    │   ├── calculator.go
+    │   └── calculator_test.go
+    └── api/
+        ├── handler.go
+        └── handler_test.go
+
+Mantén el endpoint existente:
+
+GET /api/health
+
+Implementa:
+
+POST /api/calculate
+
+Ejemplo de solicitud:
+
+{
+  "operation": "add",
+  "a": 10,
+  "b": 5
+}
+
+Respuesta exitosa:
+
+{
+  "result": 15
+}
+
+Respuesta de error:
+
+{
+  "error": "Division by zero is not allowed"
+}
+
+==================================================
+3. ARQUITECTURA Y RESPONSABILIDADES
+==================================================
+
+Mantén la lógica matemática independiente de HTTP.
+
+El paquete internal/api deberá encargarse de:
+
+- HTTP request handling.
+- JSON decoding.
+- Request validation.
+- Invocar la lógica matemática existente.
+- Traducir los errores de dominio a códigos HTTP.
+- JSON response encoding.
+
+Utiliza errors.Is cuando corresponda para identificar los sentinel errors existentes.
+
+Evita duplicar las operaciones matemáticas o sus validaciones de dominio dentro del handler.
+
+Utiliza la biblioteca estándar de Go y mantén el código idiomático, sencillo y legible.
+
+No introduzcas interfaces, middleware o abstracciones innecesarias.
+
+==================================================
+4. VALIDACIONES Y CONTRATO HTTP
+==================================================
+
+Implementa las validaciones acordadas:
+
+- Invalid JSON.
+- Empty request body.
+- Missing operation.
+- Unsupported operation.
+- Missing operands.
+- Null operands.
+- Incorrect data types.
+- Unexpected JSON fields.
+- Multiple JSON objects.
+- Invalid Content-Type.
+- Unsupported HTTP methods.
+- Request body size limit of 4 KiB.
+- Zero as a valid operand.
+- Non-finite mathematical results.
+- Division by zero.
+
+Utiliza punteros numéricos para distinguir operandos ausentes de valores válidos de cero.
+
+Acepta Content-Type application/json con parámetros válidos, como charset=utf-8.
+
+Garantiza respuestas consistentes en formato JSON y utiliza los códigos HTTP acordados:
+
+- 200 OK.
+- 400 Bad Request.
+- 405 Method Not Allowed.
+- 413 Content Too Large.
+- 415 Unsupported Media Type.
+- 422 Unprocessable Content.
+- 500 Internal Server Error para errores inesperados cuando corresponda.
+
+Incluye Allow: POST en las respuestas 405 del endpoint de cálculo.
+
+Evita exponer detalles internos innecesarios en los mensajes de error.
+
+==================================================
+5. TESTING Y VALIDACIÓN
+==================================================
+
+Implementa pruebas HTTP mediante net/http/httptest.
+
+Utiliza table-driven tests cuando sea apropiado.
+
+Verifica:
+
+- Las cuatro operaciones obligatorias.
+- Solicitudes válidas.
+- Resultados decimales y negativos.
+- Operandos válidos de cero.
+- Todos los escenarios relevantes de error.
+- HTTP status codes.
+- Content-Type.
+- Estructura y contenido de respuestas JSON.
+- Headers relevantes.
+- Límites del cuerpo de la solicitud.
+- Funcionamiento del endpoint de health.
+
+Ejecuta nuevamente las verificaciones completas del backend:
+
+- gofmt -l .
+- go test ./...
+- go test ./... -coverprofile=coverage.out
+- go tool cover -func=coverage.out
+- go tool cover -html=coverage.out -o coverage.html
+- go vet ./...
+- go build ./...
+
+Realiza también solicitudes HTTP reales levantando temporalmente el servidor.
+
+Comprueba el funcionamiento directo del backend y mediante el proxy de Vite.
+
+Mantén el objetivo de cobertura superior al 80%, priorizando pruebas significativas.
+
+==================================================
+6. DOCUMENTACIÓN
+==================================================
+
+Actualiza:
+
+- README.md.
+- COVERAGE.md.
+- PROMPTS.md.
+
+Incluye ejemplos reales de solicitudes y respuestas de la API.
+
+Documenta las decisiones relacionadas con el contrato HTTP, validaciones, manejo de errores y precisión matemática.
+
+Conserva toda la documentación en inglés, excepto los prompts originales.
+
+==================================================
+7. MENTORÍA TÉCNICA
+==================================================
+
+Explícame brevemente los siguientes conceptos conforme los implementes:
+
+- HTTP handlers.
+- Structs and JSON tags.
+- Pointers.
+- JSON encoding and decoding.
+- Error handling with errors.Is.
+- Request validation.
+- HTTP status codes.
+- httptest.
+- Separation of concerns.
+
+Relaciona estos conceptos con Java y Spring Boot cuando sea útil.
+
+Quiero comprender cómo funciona una API REST en Go y poder defender las decisiones tomadas durante una entrevista técnica.
+
+==================================================
+8. FINALIZACIÓN DE LA FASE 2
+==================================================
+
+Al finalizar:
+
+- Muéstrame los archivos creados y modificados.
+- Explícame la arquitectura resultante.
+- Presenta los resultados reales de las pruebas.
+- Presenta la cobertura por paquete y global.
+- Proporciona ejemplos de cómo probar la API desde PowerShell.
+- Indícame cualquier problema o limitación encontrada.
+- Incluye preguntas técnicas de entrevista relacionadas con esta fase.
+
+Propón el siguiente commit:
+
+feat: expose calculator REST API with validation and tests
+
+No ejecutes este tercer commit sin mi aprobación.
+
+No avances al frontend.
+No implementes todavía las operaciones opcionales.
+No implementes Docker.
+No ejecutes git push.
+
+Mantén el alcance y las prioridades originales de Sezzle, especialmente correctness, clarity and maintainability.
+
+Continúa con la Fase 2B.
+```

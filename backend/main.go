@@ -4,6 +4,8 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"github.com/javierarmas/fullstack-calculator/backend/internal/api"
 )
 
 func main() {
@@ -19,9 +21,7 @@ func main() {
 
 func routes() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		w.Write([]byte(`{"status":"ok"}`))
-	})
+	mux.HandleFunc("/api/health", api.Health)
+	mux.HandleFunc("/api/calculate", api.Calculate)
 	return mux
 }
