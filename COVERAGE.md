@@ -29,7 +29,7 @@ The same 30 calculation requests passed against the local Go server, through Vit
 
 ## Docker verification
 
-The [Docker commands](README.md#run-with-docker) built and started the application on Linux amd64. A second build reused the dependency and compilation layers. With both development processes stopped, the container served the HTML page, CSS, JavaScript, SVG and health endpoint. Unknown API paths returned JSON with HTTP 404, malformed JSON returned HTTP 400 and GET on the calculation endpoint returned HTTP 405. Docker reported one process running as UID/GID 65532 with no host mounts.
+The [Docker commands](README.md#quick-start-with-docker) built and started the application on Linux amd64. A second build reused the dependency and compilation layers. With both development processes stopped, the container served the HTML page, CSS, JavaScript, SVG and health endpoint. Unknown API paths returned JSON with HTTP 404, malformed JSON returned HTTP 400 and GET on the calculation endpoint returned HTTP 405. Docker reported one process running as UID/GID 65532 with no host mounts.
 
 Chrome and Playwright exercised all seven operations from the container, including division by zero, a negative square root, overflow, error recovery, result reuse, keyboard navigation and theme persistence. Both themes worked without unexpected console errors.
 

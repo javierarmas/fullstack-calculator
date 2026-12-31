@@ -1,14 +1,51 @@
-# AI assistance and prompt log
+# AI-assisted development
 
-I used ChatGPT to analyze the assessment requirements and prepare the master prompt. I then used OpenAI Codex in VS Code for technical planning, setup, implementation, testing and documentation. The earlier ChatGPT prompts are pending collection. This log preserves the original language of the prompts and omits private information.
+ChatGPT helped analyze Sezzle's assessment brief, explore architectural decisions and prepare development instructions. Technical reports and screenshots were shared with ChatGPT to review results and plan subsequent phases.
 
-## Phase 0 — Analysis and planning
+OpenAI Codex assisted with implementation, debugging, testing and documentation in Visual Studio Code. Each phase included a review of the work, with automated tests and functional checks throughout development.
+
+This log collects the development prompts by phase. The original Spanish messages appear with brief descriptions in English. Instructions prepared with ChatGPT appear once, in the phase where they were used in Codex. The selection excludes private information and unrelated conversations.
+
+## Contents
+
+- [Supporting ChatGPT prompts](#supporting-chatgpt-prompts)
+- [Phase 0 planning](#phase-0-planning)
+- [Phase 1 project setup](#phase-1-project-setup)
+- [Phase 2 backend](#phase-2-backend)
+- [Phase 3 frontend](#phase-3-frontend)
+- [Phase 4A advanced operations](#phase-4a-advanced-operations)
+- [Phase 4B Docker](#phase-4b-docker)
+- [Final engineering review](#final-engineering-review)
+- [Final functional corrections](#final-functional-corrections)
+- [Final documentation and presentation](#final-documentation-and-presentation)
+
+## Supporting ChatGPT prompts
+
+<details>
+<summary>ChatGPT prompts for project planning and theme support</summary>
+
+**Project planning.** Prepare the master instructions in Spanish using Sezzle's requirements and preferred technologies.
+
+```text
+Ok perfecto, entonces pasame el promp, se lo damos en espanol, le explicamos todo lo que nos solicita sezzle sin que se nos escape algo, arquictectura limpia etc, los lenguajes que solicitan y eso pues, vamoos!
+```
+
+**Theme support.** Explore an optional switch between light and dark modes.
+
+```text
+o al menos le agregamos un modo noche tambien, no? que puedas activarlo sencillo
+```
+
+</details>
+
+## Phase 0 planning
 
 ### 1. Master prompt
 
-**Tool:** OpenAI Codex
+Analyze the requirements and propose a plan before changing the project.
 
-**Purpose:** Review the requirements, inspect the local environment and propose an implementation plan before making changes.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 Quiero que actúes como un Senior Software Engineer y mentor técnico con experiencia en desarrollo full-stack, Go, React, TypeScript, arquitectura de software, testing y buenas prácticas de ingeniería.
@@ -620,11 +657,14 @@ Después, espera mi aprobación antes de comenzar la implementación.
 Recuerda que nuestro objetivo es entregar una solución profesional, funcional, mantenible, fácil de evaluar y proporcional al alcance de un Junior Software Engineer Technical Assessment.
 ```
 
+</details>
+
 ### 2. Planning clarifications
 
-**Tool:** OpenAI Codex
+Confirm the requirements source and the starting point for the log.
 
-**Purpose:** Confirm the source of the requirements and the starting point for the prompt log. The later clarification about ChatGPT is recorded below.
+<details>
+<summary>OpenAI Codex clarifications in Spanish</summary>
 
 ```text
 Tomemos el prompt maestro como referencia completa
@@ -634,13 +674,16 @@ Tomemos el prompt maestro como referencia completa
 El prompt maestro es el primero
 ```
 
-## Phase 1 — Project setup
+</details>
+
+## Phase 1 project setup
 
 ### 3. Plan approval and setup instructions
 
-**Tool:** OpenAI Codex
+Approve local setup and prioritize responsive design, coverage reporting and AI disclosure.
 
-**Purpose:** Prioritize responsive design, plan a separate coverage report, disclose ChatGPT assistance and authorize local project setup only.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado completamente tu propuesta de arquitectura y planificación técnica.
@@ -689,13 +732,16 @@ No ejecutes git commit ni git push sin mi aprobación explícita.
 Detente al finalizar la Fase 1 y espera mi revisión antes de comenzar la Fase 2.
 ```
 
-## Phase 2 — Backend
+</details>
+
+## Phase 2 backend
 
 ### 4. Project setup commit and calculator logic
 
-**Tool:** OpenAI Codex
+Commit the setup and implement arithmetic with unit tests.
 
-**Purpose:** Verify the environment, authorize the local setup commit and define the backend requirements. The first review covers arithmetic and its unit tests before HTTP integration.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado los resultados de la Fase 1 y apruebo la configuración inicial del proyecto.
@@ -943,11 +989,14 @@ Comienza verificando el entorno, ejecuta el primer commit autorizado de la Fase 
 Detente antes de realizar el siguiente commit para que pueda revisar y aprobar los cambios.
 ```
 
+</details>
+
 ### 5. Arithmetic commit and REST API
 
-**Tool:** OpenAI Codex
+Commit the calculator logic and verify the HTTP contract directly and through Vite.
 
-**Purpose:** Review and commit the calculator logic, expose the calculation endpoint, validate its HTTP contract and verify the backend directly and through Vite.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado los resultados de la Fase 2A y apruebo la implementación de la lógica matemática, su arquitectura y las pruebas unitarias realizadas.
@@ -1191,13 +1240,16 @@ Mantén el alcance y las prioridades originales de Sezzle, especialmente correct
 Continúa con la Fase 2B.
 ```
 
-## Phase 3 — Frontend
+</details>
+
+## Phase 3 frontend
 
 ### 6. API commit and responsive calculator interface
 
-**Tool:** OpenAI Codex
+Commit the API and review the responsive interface and accessibility.
 
-**Purpose:** Verify and commit the backend API, build the responsive React presentation, test accessibility and capture the layout for review. Interaction logic and API integration are reserved for Phase 3B.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado los resultados de la Fase 2B y apruebo la implementación del backend.
@@ -1545,11 +1597,14 @@ Mantén el alcance y el tiempo recomendado del assessment.
 Comienza con el tercer commit autorizado y posteriormente desarrolla la Fase 3A.
 ```
 
+</details>
+
 ### 7. Interface commit, full-stack integration and theme preferences
 
-**Tool:** OpenAI Codex
+Connect keyboard and keypad input to the API, handle errors and add persistent themes.
 
-**Purpose:** Commit the approved interface, connect the keypad and keyboard to Go, handle errors and cancellation, add persistent light and dark themes, and verify behavior through automated and browser tests.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado personalmente la interfaz visual de la calculadora y apruebo el resultado de la Fase 3A.
@@ -2073,11 +2128,14 @@ Recuerda mantener el alcance proporcional al assessment y priorizar correctness,
 Comienza ejecutando el cuarto commit autorizado y continúa con la Fase 3B.
 ```
 
+</details>
+
 ### 8. Resume Phase 3B after a session interruption
 
-**Tool:** OpenAI Codex
+Check the existing changes and finish integration tests and documentation.
 
-**Purpose:** Check the previous commit, preserve the staged integration and the separate theme changes, and finish verification and documentation.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 La sesión anterior se interrumpió porque se agotaron mis créditos de Codex mientras estabas trabajando en la Fase 3B.
@@ -2112,14 +2170,16 @@ No ejecutes git push ni realices los commits quinto y sexto sin mi aprobación.
 Continúa con las tareas pendientes hasta completar la Fase 3B y presenta el reporte final acordado.
 ```
 
+</details>
 
-## Phase 4A — Advanced operations
+## Phase 4A advanced operations
 
 ### 9. Approve the integration and theme commits and add three operations
 
-**Tool:** OpenAI Codex
+Commit the integration and theme work separately, then test all seven operations.
 
-**Purpose:** Verify and commit the two approved Phase 3B changes separately, extend the existing API and keypad, and test all seven operations in both themes.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado personalmente el resultado visual de la Fase 3B y los resultados de las verificaciones realizadas.
@@ -2468,23 +2528,29 @@ Prioriza correctness, clarity and maintainability.
 Mantén la implementación proporcional al Technical Assessment de Sezzle.
 ```
 
+</details>
+
 ### 10. Confirm the zero exponent convention
 
-**Tool:** OpenAI Codex
+Confirm the expected value of zero raised to zero.
 
-**Purpose:** Confirm the intended result of zero raised to zero.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 0⁰ = 1
 ```
 
-## Phase 4B — Docker
+</details>
+
+## Phase 4B Docker
 
 ### 11. Approve advanced operations and package the full application
 
-**Tool:** OpenAI Codex
+Commit the advanced operations and verify the single-container build and local workflow.
 
-**Purpose:** Commit the approved operations, serve the production frontend and API from a single container, and verify Docker and local development workflows.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado los resultados de la Fase 4A y apruebo la implementación de las tres operaciones avanzadas, las decisiones técnicas y los resultados de las pruebas.
@@ -2786,13 +2852,16 @@ Si encuentras problemas de entorno que requieran demasiado tiempo, informa del p
 Comienza con el séptimo commit autorizado y posteriormente implementa la Fase 4B.
 ```
 
+</details>
+
 ## Final engineering review
 
 ### 12. Approve Docker and review the assessment
 
-**Tool:** OpenAI Codex
+Commit the Docker work and review the tracked project in isolation.
 
-**Purpose:** Commit the approved Docker work, verify the tracked project in isolation and assess correctness, maintainability, testing, documentation and submission readiness. Report findings before making further changes.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado los resultados de la Fase 4B y apruebo la implementación de Docker.
@@ -3158,13 +3227,16 @@ Quiero asegurarme de que el proyecto sea profesional, funcional, mantenible y ap
 Evita extender innecesariamente el trabajo y prioriza los hallazgos que realmente puedan afectar la entrega.
 ```
 
+</details>
+
 ## Final functional corrections
 
 ### 13. Resolve calculator interaction issues and verify the updated build
 
-**Tool:** OpenAI Codex
+Fix the confirmed interaction issues, add regression tests and refresh coverage.
 
-**Purpose:** Reproduce and fix the confirmed calculator issues, add regression tests, check the rebuilt container and refresh coverage before submission.
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
 
 ```text
 He revisado tu informe final de ingeniería y apruebo realizar una última fase de correcciones funcionales antes de preparar la entrega a Sezzle.
@@ -3368,3 +3440,588 @@ Esperaremos a completar la documentación definitiva antes de publicar.
 
 El objetivo es cerrar todos los problemas funcionales relevantes y dejar la aplicación lista para la entrega, respetando el alcance y el tiempo recomendado por Sezzle.
 ```
+
+</details>
+
+## Final documentation and presentation
+
+### 14. Approve the fixes and finalize the documentation
+
+Approve the ninth commit and prepare the README, screenshots and prompt log for review.
+
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
+
+```text
+He revisado el informe de correcciones funcionales y apruebo los resultados obtenidos.
+
+Considero cerrado definitivamente el desarrollo funcional de la aplicación.
+
+No agregaremos nuevas funcionalidades ni realizaremos refactorizaciones adicionales, salvo que se descubra un defecto importante.
+
+==================================================
+1. AUTORIZACIÓN DEL NOVENO COMMIT
+==================================================
+
+Autorizo el siguiente commit:
+
+fix: improve calculator error recovery and keyboard interactions
+
+Antes de ejecutarlo:
+
+- Revisa los archivos modificados.
+- Revisa git diff --cached.
+- Ejecuta git diff --cached --check.
+- Confirma que las correcciones y sus pruebas de regresión estén incluidas.
+- Verifica que no existan archivos generados innecesarios, credenciales ni información privada.
+- Confirma que las métricas documentadas estén actualizadas.
+
+Después del commit:
+
+- Muéstrame el hash.
+- Ejecuta git status.
+- Ejecuta git log --oneline.
+- Confirma que el working tree esté limpio.
+
+No ejecutes git push todavía.
+
+==================================================
+2. FINAL DOCUMENTATION AND PRESENTATION
+==================================================
+
+Autorizo la preparación definitiva de la documentación del proyecto para su entrega como Technical Assessment de Sezzle.
+
+El objetivo es que un ingeniero pueda abrir el repositorio, comprender su propósito, visualizar la aplicación, ejecutarla y revisar sus decisiones técnicas fácilmente.
+
+Toda la documentación deberá estar escrita en inglés profesional, natural, claro y conciso.
+
+Evita lenguaje promocional, explicaciones redundantes, exceso de emojis y afirmaciones que no estén respaldadas por resultados reales.
+
+No modifiques la lógica funcional del proyecto.
+
+==================================================
+3. README.md
+==================================================
+
+Revisa y mejora el README existente conservando la información técnica correcta.
+
+Utiliza una estructura similar a la siguiente:
+
+# Fullstack Calculator
+
+- Project overview.
+- Application preview.
+- Quick Start with Docker.
+- Features.
+- Technology Stack.
+- Project Structure.
+- Local Development.
+- API Reference.
+- Testing and Coverage.
+- Design Decisions.
+- Known Limitations.
+- AI Assistance.
+
+Adapta la estructura para evitar contenido redundante.
+
+El README debe mantener una extensión razonable para una aplicación de este tamaño.
+
+El evaluador debe poder localizar rápidamente los comandos necesarios para ejecutar la aplicación.
+
+No incluyas puntuaciones internas, valoraciones de entrevistas, referencias personales ni afirmaciones sobre el tiempo trabajado que no podamos verificar.
+
+==================================================
+4. APPLICATION PREVIEW
+==================================================
+
+Quiero incluir una presentación visual real de la calculadora dentro del README.
+
+Utiliza la aplicación definitiva funcionando mediante Docker.
+
+Obtén capturas reales utilizando Chrome y Playwright cuando estén disponibles.
+
+Incluye:
+
+- Una captura en Light Mode.
+- Una captura en Dark Mode.
+
+Utiliza operaciones matemáticas reales y visualmente claras.
+
+Ejemplos:
+
+- Light Mode: 15% of 200 = 30.
+- Dark Mode: 2 elevado a 10 = 1024.
+
+Las capturas deben mostrar la versión final con las siete operaciones.
+
+Guarda los archivos dentro de:
+
+docs/images/
+
+Utiliza nombres descriptivos en inglés.
+
+Por ejemplo:
+
+docs/images/calculator-light.png
+docs/images/calculator-dark.png
+
+Preséntalas lado a lado en el README cuando el espacio disponible lo permita, con dimensiones equilibradas y texto alternativo apropiado.
+
+Evita capturas excesivamente grandes, barras del navegador, información personal y rutas locales.
+
+Las imágenes deben mostrar claramente el producto y mantener visibles los detalles de la interfaz.
+
+Utiliza rutas relativas compatibles con GitHub.
+
+No utilices imágenes generadas mediante IA para representar la aplicación.
+
+==================================================
+5. QUICK START WITH DOCKER
+==================================================
+
+Mantén los comandos de Docker fácilmente accesibles.
+
+Incluye:
+
+docker build -t fullstack-calculator .
+
+docker run --rm -p 8080:8080 fullstack-calculator
+
+Application:
+
+http://localhost:8080
+
+Health check:
+
+http://localhost:8080/api/health
+
+Incluye instrucciones para detener el contenedor y una alternativa cuando el puerto 8080 esté ocupado.
+
+Explica brevemente que el Dockerfile utiliza tres etapas y que Go sirve tanto los archivos estáticos como la API.
+
+Conserva las instrucciones de ejecución local independiente mediante Go y Vite.
+
+==================================================
+6. PROJECT STRUCTURE
+==================================================
+
+Incluye una representación breve de los directorios principales.
+
+backend/
+frontend/
+docs/
+Dockerfile
+README.md
+COVERAGE.md
+PROMPTS.md
+
+Explica brevemente las responsabilidades de los directorios y archivos relevantes.
+
+Evita listar archivos que no aporten información significativa al evaluador.
+
+==================================================
+7. API DOCUMENTATION
+==================================================
+
+Comprueba que la documentación refleje exactamente el comportamiento implementado.
+
+Incluye:
+
+- GET /api/health.
+- POST /api/calculate.
+- JSON request and response examples.
+- Supported operations.
+- Unary and binary operand requirements.
+- Error response format.
+- HTTP status codes.
+- Ejemplos de llamadas mediante curl.
+
+Documenta claramente:
+
+- Percentage behavior.
+- Square root behavior.
+- Exponentiation behavior.
+- Zero raised to zero convention.
+- Floating-point representation.
+
+Verifica que los ejemplos puedan ejecutarse correctamente.
+
+==================================================
+8. TESTING AND COVERAGE
+==================================================
+
+Presenta una tabla compacta con las métricas actuales verificadas.
+
+Incluye:
+
+- Frontend statement coverage.
+- Backend statement coverage.
+- Calculator logic coverage.
+- Frontend test count.
+
+Comprueba los valores actuales antes de documentarlos.
+
+Mantén las instrucciones para ejecutar las pruebas y regenerar los reportes.
+
+Utiliza COVERAGE.md para mostrar los detalles adicionales y evitar duplicar información innecesaria en README.md.
+
+No utilices servicios externos para mostrar porcentajes de cobertura ni badges que puedan quedar desactualizados.
+
+==================================================
+9. DESIGN DECISIONS
+==================================================
+
+Incluye una explicación breve y técnicamente precisa de las principales decisiones:
+
+- Go standard library.
+- Separation of HTTP and calculation logic.
+- Single calculation endpoint.
+- React local state and custom hooks.
+- TypeScript discriminated unions.
+- Floating-point precision and display formatting.
+- Request cancellation with AbortController.
+- Multi-stage Docker build.
+- Testing strategy.
+
+Selecciona las decisiones que aporten mayor valor al evaluador.
+
+Evita convertir esta sección en un tutorial extenso.
+
+==================================================
+10. KNOWN LIMITATIONS
+==================================================
+
+Añade una sección breve y honesta de limitaciones conocidas.
+
+Considera únicamente las limitaciones relevantes:
+
+- Floating-point arithmetic and rounding behavior.
+- Calculator designed for individual operations rather than arbitrary mathematical expression parsing.
+- General-purpose calculator rather than financial accounting software.
+- Theme persistence depends on browser storage availability.
+
+Incluye otras limitaciones únicamente cuando tengan un impacto real en el uso o evaluación del proyecto.
+
+==================================================
+11. AI ASSISTANCE AND PROMPTS
+==================================================
+
+Sezzle autoriza expresamente el uso de herramientas de IA y solicita compartir los prompts utilizados.
+
+Revisa la organización de PROMPTS.md.
+
+Quiero que sea fácil de navegar pese a su extensión.
+
+Considera:
+
+- Short introduction in English.
+- Table of contents.
+- Tool identification.
+- Development phases.
+- Concise purpose for each prompt.
+- Original prompts in Spanish.
+- Collapsible sections using GitHub-compatible details and summary tags.
+
+Conserva íntegramente los prompts originales ya registrados.
+
+No inventes ni reconstruyas mensajes ausentes.
+
+Incluye una aclaración transparente sobre el uso de ChatGPT para planificación, análisis de requisitos, preparación de instrucciones y revisión de resultados, además de OpenAI Codex para implementación, pruebas y documentación.
+
+Registra este prompt actual completo.
+
+Los prompts anteriores de ChatGPT que todavía falten se incorporarán posteriormente mediante los textos originales que proporcionaré.
+
+No incluyas correos privados, enlaces de entrega personalizados, datos del reclutador ni conversaciones personales ajenas al desarrollo.
+
+==================================================
+12. FINAL DOCUMENTATION VERIFICATION
+==================================================
+
+Comprueba:
+
+- Markdown formatting.
+- Relative links.
+- Image references.
+- English grammar.
+- Consistent terminology.
+- Commands and examples.
+- Coverage metrics.
+- Documentation consistency.
+- No broken links within the repository.
+- Absence of personal filesystem paths.
+- Absence of credentials or sensitive information.
+
+Verifica que los cambios documentales no afecten al Docker build ni a las configuraciones existentes.
+
+No agregues herramientas ni dependencias nuevas.
+
+==================================================
+13. FINAL REPORT
+==================================================
+
+Al finalizar:
+
+- Presenta el README.md definitivo completo.
+- Presenta las capturas utilizadas.
+- Resume la estructura final de PROMPTS.md.
+- Indica los prompts originales que aún falten.
+- Confirma las métricas documentadas.
+- Indica los archivos creados y modificados.
+- Explica cualquier detalle pendiente antes de publicar.
+
+Propón el siguiente commit:
+
+docs: finalize project documentation and AI prompt log
+
+Espera mi aprobación antes de ejecutar el décimo commit.
+
+No ejecutes git push.
+No cambies la visibilidad del repositorio.
+No modifiques el historial de commits.
+No publiques el proyecto externamente.
+No envíes la solución a Sezzle.
+
+No realices modificaciones funcionales adicionales sin mi autorización.
+
+Esta fase debe centrarse exclusivamente en la documentación, presentación y preparación de la entrega.
+```
+
+</details>
+
+### 15. Finalize the AI disclosure and verify delivery readiness
+
+Document the ChatGPT and Codex workflow, review the repository and authorize the tenth local commit.
+
+<details>
+<summary>OpenAI Codex prompt in Spanish</summary>
+
+```text
+He revisado el informe final de documentación y apruebo la estructura del README, las capturas de pantalla, las métricas de cobertura y la presentación general del proyecto.
+
+Estamos en la última etapa antes de publicar el repositorio y entregar el Technical Assessment de Sezzle.
+
+No realizaremos cambios funcionales adicionales.
+
+==================================================
+1. FINAL AI ASSISTANCE DOCUMENTATION
+==================================================
+
+Quiero finalizar PROMPTS.md con un enfoque profesional, técnico, transparente y fácil de consultar.
+
+Sezzle solicita explícitamente compartir los prompts utilizados durante el desarrollo.
+
+Conserva íntegramente los prompts técnicos originales de Codex que ya se encuentran registrados, incluyendo las 14 entradas existentes y sus bloques originales.
+
+Mantén:
+
+- Professional introduction.
+- Table of contents.
+- Organization by development phases.
+- Tool identification.
+- Brief descriptions in English.
+- Original development prompts in Spanish.
+- Collapsible sections using GitHub-compatible Markdown.
+
+Evita duplicaciones innecesarias y conversaciones administrativas o personales ajenas al desarrollo.
+
+No modifiques la redacción original de los prompts técnicos existentes.
+
+==================================================
+2. CHATGPT AND CODEX WORKFLOW
+==================================================
+
+Incorpora una introducción profesional similar a la siguiente:
+
+## AI-Assisted Development
+
+ChatGPT was used to analyze requirements, explore architectural decisions, prepare development instructions, and review implementation results.
+
+OpenAI Codex was used within Visual Studio Code to assist with implementation, debugging, testing, and documentation.
+
+Development followed an incremental approach, with implementation reviews, functional verification, and automated testing throughout each phase.
+
+The following sections document the development prompts, organized by phase. Original prompts are preserved in Spanish, with contextual descriptions provided in English. Unrelated conversations and private information have been excluded.
+
+Adapta esta introducción para que sea coherente con el contenido real del documento.
+
+Las instrucciones de desarrollo preparadas mediante ChatGPT fueron posteriormente utilizadas en Codex y ya están registradas en sus respectivas fases.
+
+No es necesario duplicarlas.
+
+Incluye también los siguientes mensajes originales relevantes de ChatGPT que dieron origen a decisiones de planificación y desarrollo.
+```
+
+The two messages quoted here are recorded under [Supporting ChatGPT prompts](#supporting-chatgpt-prompts).
+
+```text
+Organiza estos mensajes dentro de una sección desplegable de supporting ChatGPT prompts.
+
+El análisis inicial utilizó el enunciado original proporcionado por Sezzle. Durante el desarrollo también se compartieron reportes técnicos y capturas con ChatGPT para revisar resultados y preparar las instrucciones posteriores.
+
+Explica brevemente este flujo de trabajo.
+
+No incluyas conversaciones personales, preguntas administrativas sobre Git o configuración del editor, información del reclutador, enlaces privados de entrega ni credenciales.
+
+No inventes mensajes, no reconstruyas prompts ausentes y no presentes el documento como una transcripción exhaustiva de todas las conversaciones.
+
+Si detectas que falta algún prompt técnico relevante que no esté representado en el registro, indícamelo antes de finalizar.
+
+Registra también esta solicitud final de documentación.
+
+==================================================
+3. FINAL README REVIEW
+==================================================
+
+Conserva la estructura actual del README y sus capturas.
+
+Actualiza la sección AI Assistance para que sea breve, profesional y coherente con PROMPTS.md.
+
+Puedes utilizar una descripción similar a la siguiente:
+
+## AI Assistance
+
+ChatGPT assisted with requirements analysis, technical planning, preparation of development instructions, and review of implementation results. OpenAI Codex assisted with implementation, testing, debugging, and documentation.
+
+The development prompts and supporting context are documented in [PROMPTS.md](PROMPTS.md).
+
+Elimina referencias provisionales sobre documentación pendiente cuando hayan sido resueltas.
+
+No realices modificaciones innecesarias al resto del README.
+
+Verifica especialmente:
+
+- Professional English.
+- Markdown formatting.
+- Working relative links.
+- Application screenshots.
+- Docker instructions.
+- Local development instructions.
+- API examples.
+- Testing instructions.
+- Coverage metrics.
+- Design decisions.
+- Known limitations.
+- AI assistance disclosure.
+
+Mantén la documentación concisa, clara y apropiada para una evaluación de ingeniería.
+
+==================================================
+4. FINAL REPOSITORY CHECK
+==================================================
+
+Realiza una última comprobación del repositorio antes de preparar el commit definitivo.
+
+Verifica:
+
+- No credentials.
+- No authentication tokens.
+- No private submission links.
+- No personal filesystem paths.
+- No unnecessary generated files.
+- No node_modules.
+- No compiled executables.
+- No temporary debugging files.
+- No unnecessary console logs.
+- No unresolved placeholder text.
+- No broken documentation links.
+- Correct .gitignore.
+- Correct .dockerignore.
+- Both application screenshots included.
+- All required source files tracked.
+
+Revisa también los metadatos del autor de Git y avísame de cualquier consideración de privacidad sin modificar el historial.
+
+No realices modificaciones funcionales.
+
+==================================================
+5. FINAL VALIDATION
+==================================================
+
+Confirma que las métricas finales documentadas coincidan con las últimas verificaciones realizadas.
+
+Resultados esperados según el informe anterior:
+
+- Frontend tests: 51 passing.
+- Frontend statement coverage: 95.45%.
+- Backend statement coverage: 92.5%.
+- Calculator logic coverage: 100%.
+- Seven arithmetic operations implemented.
+- Functional Docker deployment.
+- Responsive design.
+- Light and dark themes.
+- Keyboard support.
+
+Si necesitas repetir una verificación para confirmar algún resultado, puedes hacerlo.
+
+No inventes resultados ni modifiques las métricas para hacerlas coincidir con los valores esperados.
+
+==================================================
+6. AUTHORIZATION OF THE TENTH COMMIT
+==================================================
+
+Una vez completadas las verificaciones y resuelta la documentación, autorizo el décimo commit:
+
+docs: finalize project documentation and AI prompt log
+
+Incluye exclusivamente los archivos correspondientes a la documentación definitiva:
+
+README.md
+COVERAGE.md
+PROMPTS.md
+docs/images/calculator-light.png
+docs/images/calculator-dark.png
+
+Antes de ejecutar el commit:
+
+- Revisa git diff --cached.
+- Ejecuta git diff --cached --check.
+- Comprueba que las capturas estén incluidas en Git.
+- Confirma que no existan cambios ajenos a esta fase.
+
+Después del commit:
+
+- Muestra el hash.
+- Ejecuta git status.
+- Ejecuta git log --oneline.
+- Ejecuta git diff --stat origin/main..HEAD.
+- Confirma el número de commits locales pendientes de push.
+- Confirma que el working tree esté limpio.
+
+==================================================
+7. FINAL DELIVERY READINESS REPORT
+==================================================
+
+Presenta un informe final breve en español que responda:
+
+1. ¿Están satisfechos todos los requisitos funcionales obligatorios de Sezzle?
+2. ¿Están implementados los requisitos opcionales?
+3. ¿El proyecto puede ejecutarse desde una copia limpia del repositorio?
+4. ¿Las pruebas y la cobertura están correctamente documentadas?
+5. ¿El Dockerfile permite ejecutar frontend y backend conjuntamente?
+6. ¿El README está preparado para un evaluador técnico?
+7. ¿El registro de prompts refleja transparentemente el uso de IA?
+8. ¿Existen defectos relevantes que impidan la entrega?
+9. ¿El repositorio está listo para ejecutar git push?
+10. ¿Qué acciones externas quedan pendientes?
+
+No sugieras nuevas funcionalidades ni mejoras cosméticas innecesarias.
+
+==================================================
+8. FINAL RESTRICTIONS
+==================================================
+
+No ejecutes git push todavía.
+No cambies la visibilidad del repositorio.
+No modifiques el historial de Git.
+No realices rebase ni squash.
+No publiques imágenes en Docker Hub.
+No envíes la solución a Greenhouse.
+No realices commits adicionales después del décimo commit.
+
+Espera mi autorización explícita antes de publicar el repositorio.
+
+Una vez finalizada esta fase, considero cerrado el desarrollo y la documentación del assessment.
+```
+
+</details>
