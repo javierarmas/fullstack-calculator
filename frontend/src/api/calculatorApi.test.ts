@@ -6,6 +6,13 @@ const signal = new AbortController().signal
 
 afterEach(() => vi.unstubAllGlobals())
 
+test('sends a square root with just the first operand', async () => {
+  const fetch = vi.fn().mockResolvedValue(Response.json({ result: 9 }))
+  vi.stubGlobal('fetch', fetch)
+  await expect(calculate({ operation: 'sqrt', a: 81 }, signal)).resolves.toBe(9)
+  expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ operation: 'sqrt', a: 81 })
+})
+
 test('posts a JSON calculation and returns the numeric result', async () => {
   const fetch = vi.fn().mockResolvedValue(Response.json({ result: -2 }))
   vi.stubGlobal('fetch', fetch)

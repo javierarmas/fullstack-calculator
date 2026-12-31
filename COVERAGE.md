@@ -2,30 +2,30 @@
 
 ## Backend and frontend
 
-The Go suite includes 27 arithmetic cases and HTTP tests for both routes. The handler tests use `net/http/httptest` to check response bodies, status codes, headers, request validation, the 4096-byte limit and domain errors. A separate test checks that unexpected errors produce a generic HTTP 500 message.
+The Go suite includes 49 arithmetic cases and HTTP tests for both routes. Arithmetic tests cover all seven operations, including 0⁰, fractional and negative exponents, negative radicands, percentage rates outside 0–100 and overflow. The handler tests use `net/http/httptest` to check JSON, status codes, headers, unary and binary operand requirements, the 4096-byte limit and domain errors. A separate test checks that unexpected errors produce a generic HTTP 500 message.
 
-The 36 frontend tests use Vitest and React Testing Library to exercise the keypad, keyboard, display, precision, cancellation and recovery from failed requests. They also check system theme detection, saved preferences, unavailable storage and switching themes during a calculation. Fetch mocks check the HTTP contract without starting Go.
+The 44 frontend tests use Vitest and React Testing Library to exercise the keypad, keyboard, display, precision, cancellation and recovery from failed requests. They check immediate roots, reuse of unrounded results, percentage order and changes of theme during a calculation. Fetch mocks verify both request shapes without starting Go.
 
 | Application | Metric | Covered | Total | Coverage |
 | --- | --- | ---: | ---: | ---: |
-| Go overall | Statements | 75 | 79 | 94.9% |
-| Go · `internal/api` | Statements | 56 | 57 | 98.2% |
-| Go · `internal/calculator` | Statements | 15 | 15 | 100% |
+| Go overall | Statements | 94 | 98 | 95.9% |
+| Go · `internal/api` | Statements | 64 | 65 | 98.5% |
+| Go · `internal/calculator` | Statements | 26 | 26 | 100% |
 | Go · `main` package | Statements | 4 | 7 | 57.1% |
-| React | Statements | 132 | 138 | 95.65% |
-| React | Branches | 130 | 143 | 90.9% |
+| React | Statements | 141 | 149 | 94.63% |
+| React | Branches | 158 | 173 | 91.32% |
 | React | Functions | 26 | 26 | 100% |
-| React | Lines | 114 | 118 | 96.61% |
+| React | Lines | 123 | 127 | 96.85% |
 
 The Go total includes all three packages. The four uncovered statements start the server in `main()` and log a failed response write in `writeJSON`. Both application entry points are included in the totals.
 
 ## Live HTTP checks
 
-Playwright drove Chrome through Vite and verified real POST requests to Go for all four operations, negative operands, decimal precision, result reuse and division by zero. With Go stopped, the proxy returned HTTP 502. After Go started, pressing Enter retried the same calculation successfully without a page reload. Delaying a request confirmed that repeated equals presses sent only one POST.
+Playwright drove Chrome through Vite and verified real POST requests to Go for all seven operations. Checks included taking the root of a second operand, reusing the original value of √2 as a power base, recovering from domain errors, navigating the advanced keys by keyboard and restoring the theme after reload.
 
-Browser checks covered both themes at viewport widths from 320 to 1920 pixels, including emulated mobile layouts. They verified long results, loading and error messages, reduced motion, theme persistence after reload and switching themes without losing the current input or shifting the layout.
+Both themes passed checks at 320 × 568, 375 × 667, 390 × 844, 768 × 1024, 1366 × 768 and 1920 × 1080. Checks covered long results, error messages, control sizes, overlap and overflow. Mobile devices were emulated. Chrome reported no unexpected console errors.
 
-The same 13 scenarios passed against Go on port 8080 and through Vite on port 5173. They covered health, the four operations, division by zero, overflow, a null operand, multiple objects, an unsupported method, an incorrect media type and requests of 4096 and 4097 bytes. These checks ran separately from the unit coverage measurement.
+The same 30 calculation requests passed against Go on port 8080 and through Vite on port 5173. These included valid calculations, missing operands, unexpected second operands, domain errors and overflow. Live checks ran separately from unit coverage.
 
 ## Reproduce the results
 

@@ -1,6 +1,6 @@
 # Fullstack Calculator
 
-This responsive calculator uses React and TypeScript for input and a Go REST API for addition, subtraction, multiplication and division. Each completed operation sends one request to the backend.
+This responsive calculator uses React and TypeScript for input. A Go REST API performs addition, subtraction, multiplication, division, exponentiation, square roots and percentages. Each completed operation sends one request to the backend.
 
 ## Run locally
 
@@ -27,10 +27,12 @@ With the backend running, Vite forwards requests under `/api` to Go. Both the [d
 
 ## Using the calculator
 
-- Enter a number, choose an operator, enter the second number and press `=`. Select another operator before the second number to replace the current operator. Finish the current calculation before starting another.
+- For binary operations, enter a number, choose an operator, enter the second number and press `=`. Selecting another operator before entering the second number replaces the previous operator.
+- Enter `2 xʸ 3 =` for 8. For percentages, enter the amount first. For example, `200 % 15 =` means 15% of 200 and returns 30.
+- Press `√` to take the square root of the displayed number immediately. It also works on a previous result or a second operand. For example, `10 + 81 √ =` takes the root of 81 first, then adds 9 to 10. The root button stays disabled while waiting for the second operand.
 - Use `±` to change the sign. Backspace removes the last character. After a result, an operator reuses it and a digit starts a new calculation.
-- Use the keyboard digits, decimal point, `+`, `-`, `*`, `/`, Enter or `=`. Tab and Shift+Tab move focus. Space activates a focused button.
-- Clear (`C` or Escape) resets the calculator and cancels any pending request. After an error, enter a replacement second operand or press `=` to retry.
+- Use the keyboard digits, decimal point, `+`, `-`, `*`, `/`, `^` for powers and `%` for percentages. Enter or `=` submits a binary operation. Tab and Shift+Tab move focus. Space activates a focused button, including `√`.
+- The `C` button or Escape resets the calculator and cancels any pending request. After an error, correct the input and press `=` for a binary operation or `√` for a square root.
 - Use the sun or moon button to switch themes without losing the current calculation. You can also Tab to the button and press Enter or Space. The initial theme follows the system setting unless you have saved a preference. If browser storage is unavailable, the selection lasts until you reload the page.
 
 ## API
@@ -43,14 +45,29 @@ Returns `{"status":"ok"}` with HTTP 200 while the server is running.
 
 Send a single JSON object of at most 4 KiB (4096 bytes, including whitespace). Set `Content-Type` to `application/json`. Valid media type parameters such as `charset=utf-8` are accepted.
 
-Use exactly the fields `operation`, `a` and `b` with the casing shown. Both operands must be JSON numbers. Zero is valid. Missing fields, nulls, quoted numbers, extra fields and additional JSON values are rejected.
+Field names and operations are case-sensitive. Every request requires `operation` and a numeric `a`. The six binary operations also require a numeric `b`. For `sqrt`, omit `b` entirely. Supplying it even as `null` or `0` returns HTTP 400. Zero is a valid operand. Missing required fields, nulls, quoted numbers, extra fields and additional JSON values are rejected.
 
-| Operation | Calculation | Example input (a, b) | Result |
+| Operation | Calculation | Example operands | Result |
 | --- | --- | --- | ---: |
 | `add` | a + b | 10, 5 | 15 |
 | `subtract` | a − b | 0, 5 | -5 |
 | `multiply` | a × b | -1.5, 2.5 | -3.75 |
 | `divide` | a ÷ b | 10, 4 | 2.5 |
+| `power` | a raised to b | 2, 3 | 8 |
+| `sqrt` | √a | 81 | 9 |
+| `percentage` | a × (b / 100) | 200, 15 | 30 |
+
+#### Advanced operation examples
+
+| JSON request | HTTP 200 response |
+| --- | --- |
+| `{"operation":"power","a":2,"b":3}` | `{"result":8}` |
+| `{"operation":"sqrt","a":81}` | `{"result":9}` |
+| `{"operation":"percentage","a":200,"b":15}` | `{"result":30}` |
+
+- Powers follow Go's `math.Pow` convention that 0⁰ = 1. Negative bases require integer exponents. Raising zero to a negative exponent returns HTTP 422.
+- Square roots use `math.Sqrt` and return the non-negative real root. Negative inputs return HTTP 422.
+- Percentages accept zero, negative, fractional and above-100 rates. For example, a rate of 150 returns 1.5 times the amount. The API divides the rate by 100 before multiplying to avoid unnecessary intermediate overflow.
 
 #### Successful request with curl
 
@@ -98,14 +115,15 @@ The endpoint returns an `application/json` object with one `error` string on fai
 | 405 | Method other than POST. The response includes `Allow: POST`. | `Method not allowed` |
 | 413 | Request body exceeds 4096 bytes | `Request body too large` |
 | 415 | Missing, invalid or unsupported media type | `Content-Type must be application/json` |
-| 422 | Division by zero or a non-finite arithmetic result | `Result is not a finite number` |
+| 422 | Division by zero, invalid real power or square root, or non-finite result | `Square root requires a non-negative number` |
 | 500 | Unexpected calculation failure | `Internal server error` |
 
 ## Design and precision
 
 - `backend/main.go` registers the routes and starts the server on the local loopback interface.
 - `internal/api` limits the body before decoding it, checks exact field names and maps domain errors to HTTP responses. Pointer fields distinguish a missing or null operand from zero.
-- `internal/calculator` accepts a case-sensitive operation name and two finite `float64` values. It has no HTTP dependencies. A single endpoint keeps the request and response format consistent across operations.
+- `internal/calculator` keeps the unary `SquareRoot` function separate from binary arithmetic. Both use finite `float64` inputs and have no HTTP dependencies. The TypeScript request type uses the operation name to distinguish the two shapes.
+- The three advanced keys share the existing keypad and keyboard logic. A 12-column grid fits three advanced keys or four regular keys per row. Short screens use more compact spacing and keep 44-pixel minimum button heights.
 - The API preserves floating-point results without rounding for display. For example, adding 0.1 and 0.2 can yield 0.30000000000000004. A number outside the input range, such as `1e309`, fails decoding with HTTP 400. Arithmetic overflow from valid operands returns HTTP 422.
 - In `frontend/src`, the components render the interface, `useCalculator` manages local state and `calculatorApi` sends JSON using Fetch. The hook keeps editable text such as `12.` intact. It displays up to 12 significant digits and reuses the full numeric result for the next calculation.
 - Only one request can run at a time. An abort signal prevents a late response from replacing newer input after a reset.
@@ -115,10 +133,10 @@ The endpoint returns an `application/json` object with one `error` string on fai
 
 | Directory | Tests | Additional checks |
 | --- | --- | --- |
-| `backend` | `go test ./...` | `go vet ./...`, `go build .` |
+| `backend` | `go test ./...` | `go vet ./...`, `go build ./...` |
 | `frontend` | `npm test`, `npm run coverage` | `npm run lint`, `npm run build` |
 
-Statement coverage is 94.9% for Go and 95.65% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
+Statement coverage is 95.9% for Go and 94.63% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
 
 ## AI assistance
 

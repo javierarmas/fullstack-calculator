@@ -59,7 +59,12 @@ func Calculate(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	result, err := calculator.Calculate(req.Operation, *req.A, *req.B)
+	var result float64
+	if req.Operation == "sqrt" {
+		result, err = calculator.SquareRoot(*req.A)
+	} else {
+		result, err = calculator.Calculate(req.Operation, *req.A, *req.B)
+	}
 	if err != nil {
 		writeCalculationError(w, err)
 		return
@@ -91,6 +96,11 @@ func (req *calculateRequest) decode(body []byte) error {
 		return errors.New("Operation is required")
 	case req.A == nil:
 		return errors.New("Operand 'a' is required")
+	case req.Operation == "sqrt":
+		// An explicit null still counts as supplying a second operand.
+		if _, present := fields["b"]; present {
+			return errors.New("Operand 'b' must be omitted for square root")
+		}
 	case req.B == nil:
 		return errors.New("Operand 'b' is required")
 	}
@@ -105,6 +115,12 @@ func writeCalculationError(w http.ResponseWriter, err error) {
 		writeError(w, http.StatusBadRequest, "Operands must be finite numbers")
 	case errors.Is(err, calculator.ErrDivisionByZero):
 		writeError(w, http.StatusUnprocessableEntity, "Division by zero is not allowed")
+	case errors.Is(err, calculator.ErrNegativeRoot):
+		writeError(w, http.StatusUnprocessableEntity, "Square root requires a non-negative number")
+	case errors.Is(err, calculator.ErrFractionalPower):
+		writeError(w, http.StatusUnprocessableEntity, "Negative bases require an integer exponent")
+	case errors.Is(err, calculator.ErrZeroNegativePower):
+		writeError(w, http.StatusUnprocessableEntity, "Zero cannot have a negative exponent")
 	case errors.Is(err, calculator.ErrNonFiniteResult):
 		writeError(w, http.StatusUnprocessableEntity, "Result is not a finite number")
 	default:

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { calculate } from '../api/calculatorApi'
-import { operators, type CalculatorKey, type Operator } from '../types/calculator'
+import { operators, type CalculationRequest, type CalculatorKey, type Operator } from '../types/calculator'
 
 type State = {
   entry: string
@@ -15,6 +15,7 @@ const initial: State = { entry: '' }
 
 const shortcuts: Record<string, CalculatorKey> = {
   '+': 'add', '-': 'subtract', '*': 'multiply', '/': 'divide',
+  '^': 'power', '%': 'percentage',
   '.': '.', Enter: 'equals', '=': 'equals', Backspace: 'backspace', Escape: 'clear',
 }
 
@@ -31,18 +32,19 @@ function toggleSign(entry: string) {
   return entry.startsWith('-') ? entry.slice(1) : '-' + entry
 }
 
-function edit(state: State, key: Exclude<CalculatorKey, 'clear' | 'equals'>): State {
+function edit(state: State, key: Exclude<CalculatorKey, 'clear' | 'equals' | 'sqrt'>): State {
   const { pending, result } = state
-  const entry = state.error && key !== 'backspace' ? '' : state.entry
+  const entry = state.error && key !== 'backspace' && key !== 'sign' ? '' : state.entry
 
   if (key === 'backspace') {
+    if (result !== undefined) return { pending, entry: '' }
     if (pending && !entry) {
       return typeof pending.first === 'number' ? { ...initial, result: pending.first } : { entry: pending.first }
     }
     return { pending, entry: entry.slice(0, -1) }
   }
   if (key === 'sign') {
-    if (result !== undefined) return { ...initial, result: Number(toggleSign(String(result))) }
+    if (result !== undefined) return { pending, entry: '', result: Number(toggleSign(String(result))) }
     return { pending, entry: toggleSign(entry) }
   }
   if (key === '.') {
@@ -50,7 +52,7 @@ function edit(state: State, key: Exclude<CalculatorKey, 'clear' | 'equals'>): St
     return { pending, entry: entry === '-' ? '-0.' : (entry || '0') + '.' }
   }
   if (key in operators) {
-    if ((pending && entry !== '') || entry === '-') return state
+    if ((pending && (entry !== '' || result !== undefined)) || entry === '-') return state
     const first = pending?.first ?? result ?? (entry || '0')
     return { entry: '', pending: { first, operation: key as Operator } }
   }
@@ -62,8 +64,13 @@ export function useCalculator() {
   const [state, setState] = useState<State>(initial)
   const request = useRef<AbortController | null>(null)
   const { entry, pending, result, error, isLoading } = state
+  // A square root can supply the second operand without rounding it for display.
+  const current = result ?? entry
+  const canTakeRoot = current !== '-' && (!pending || current !== '')
+  const first = pending ? formatValue(pending.first) : ''
+  const base = pending?.operation === 'power' && first.startsWith('-') ? `(${first})` : first
   const expression = pending
-    ? `${formatValue(pending.first)} ${operators[pending.operation]}`
+    ? `${base} ${operators[pending.operation]}`
     : state.expression
 
   async function press(key: CalculatorKey) {
@@ -74,15 +81,24 @@ export function useCalculator() {
       return
     }
     if (request.current) return
-    if (key !== 'equals') {
+    if (key !== 'equals' && key !== 'sqrt') {
       setState(previous => edit(previous, key))
       return
     }
-    if (!pending || !entry || entry === '-') return
-
-    const a = Number(pending.first)
-    const b = Number(entry)
-    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    let payload: CalculationRequest
+    let completed: string
+    if (key === 'sqrt') {
+      if (!canTakeRoot) return
+      payload = { operation: 'sqrt', a: Number(current) }
+      completed = `√(${formatValue(current) || '0'}) =`
+    } else {
+      if (!pending || current === '' || current === '-') return
+      payload = { operation: pending.operation, a: Number(pending.first), b: Number(current) }
+      completed = pending.operation === 'percentage'
+        ? `${formatValue(current)}% of ${first} =`
+        : `${expression} ${formatValue(current)} =`
+    }
+    if (!Number.isFinite(payload.a) || (payload.operation !== 'sqrt' && !Number.isFinite(payload.b))) {
       setState({ ...state, error: 'Number out of range. Clear and try again.' })
       return
     }
@@ -91,9 +107,9 @@ export function useCalculator() {
     request.current = controller
     setState({ ...state, isLoading: true, error: undefined })
     try {
-      const value = await calculate({ operation: pending.operation, a, b }, controller.signal)
+      const value = await calculate(payload, controller.signal)
       if (!controller.signal.aborted) {
-        setState({ entry: '', result: value, expression: `${expression} ${formatValue(entry)} =` })
+        setState({ entry: '', result: value, expression: completed, pending: key === 'sqrt' ? pending : undefined })
       }
     } catch (cause) {
       if (!controller.signal.aborted) {
@@ -122,7 +138,7 @@ export function useCalculator() {
   }, [])
 
   return {
-    value: formatValue(result ?? (entry || '0')),
-    expression, selectedOperator: pending?.operation, isLoading, error, press,
+    value: formatValue(current) || '0',
+    expression, selectedOperator: pending?.operation, canTakeRoot, isLoading, error, press,
   }
 }

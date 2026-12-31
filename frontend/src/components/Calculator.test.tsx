@@ -55,6 +55,8 @@ test.each([
   ['12*8', 'multiply', 12, 8, 96],
   ['10/4', 'divide', 10, 4, 2.5],
   ['0/5', 'divide', 0, 5, 0],
+  ['2^3', 'power', 2, 3, 8],
+  ['200%15', 'percentage', 200, 15, 30],
 ] as const)('submits %s from the keyboard', async (keys, operation, a, b, result) => {
   const user = setup()
   fetchMock.mockResolvedValueOnce(Response.json({ result }))
@@ -62,6 +64,73 @@ test.each([
   expect(fetchMock).toHaveBeenCalledTimes(1)
   expect(fetchMock.mock.calls[0][1]?.body).toBe(JSON.stringify({ operation, a, b }))
   expect(display().textContent).toBe(String(result))
+})
+
+test('uses power on a negative base and reuses the result as a percentage amount', async () => {
+  const user = setup()
+  fetchMock.mockResolvedValueOnce(Response.json({ result: 16 }))
+    .mockResolvedValueOnce(Response.json({ result: 4 }))
+  await user.keyboard('4')
+  await user.click(button('Toggle sign'))
+  await user.click(button('Power'))
+  expect(button('Power')).toHaveAttribute('aria-pressed', 'true')
+  await user.keyboard('2=')
+  expect(screen.getByText('(-4) ^ 2 =')).toBeVisible()
+  expect(display().textContent).toBe('16')
+  await user.click(button('Percentage'))
+  expect(button('Percentage')).toHaveAttribute('aria-pressed', 'true')
+  await user.keyboard('25=')
+  expect(screen.getByText('25% of 16 =')).toBeVisible()
+  expect(display().textContent).toBe('4')
+  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({ operation: 'percentage', a: 16, b: 25 })
+})
+
+test('takes a square root immediately and can take the root of a previous result', async () => {
+  const user = setup()
+  fetchMock.mockResolvedValueOnce(Response.json({ result: 9 }))
+    .mockResolvedValueOnce(Response.json({ result: 3 }))
+  await user.keyboard('81')
+  await user.click(button('Square root'))
+  expect(screen.getByText('√(81) =')).toBeVisible()
+  expect(display().textContent).toBe('9')
+  await user.click(button('Square root'))
+  expect(display().textContent).toBe('3')
+  expect(fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([
+    { operation: 'sqrt', a: 81 }, { operation: 'sqrt', a: 9 },
+  ])
+})
+
+test('preserves a pending operation and sends the unrounded root as its second operand', async () => {
+  const user = setup()
+  fetchMock.mockResolvedValueOnce(Response.json({ result: 1.4142135623730951 }))
+    .mockResolvedValueOnce(Response.json({ result: 11.414213562373096 }))
+  await user.keyboard('10+')
+  expect(button('Square root')).toBeDisabled()
+  await user.keyboard('2')
+  await user.click(button('Square root'))
+  expect(screen.getByText('10 +')).toBeVisible()
+  expect(display().textContent).toBe('1.41421356237')
+  await user.keyboard('{Enter}')
+  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({
+    operation: 'add', a: 10, b: 1.4142135623730951,
+  })
+  expect(display().textContent).toBe('11.4142135624')
+})
+
+test('corrects a negative radicand after a domain error', async () => {
+  const user = setup()
+  const error = 'Square root requires a non-negative number'
+  fetchMock.mockResolvedValueOnce(Response.json({ error }, { status: 422 }))
+    .mockResolvedValueOnce(Response.json({ result: 3 }))
+  await user.keyboard('9')
+  await user.click(button('Toggle sign'))
+  await user.click(button('Square root'))
+  expect(await screen.findByRole('alert')).toHaveTextContent(error)
+  await user.click(button('Toggle sign'))
+  await user.click(button('Square root'))
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(display().textContent).toBe('3')
+  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({ operation: 'sqrt', a: 9 })
 })
 
 test('replaces consecutive operators, ignores incomplete requests and preserves the second operand', async () => {

@@ -2111,3 +2111,369 @@ No ejecutes git push ni realices los commits quinto y sexto sin mi aprobación.
 
 Continúa con las tareas pendientes hasta completar la Fase 3B y presenta el reporte final acordado.
 ```
+
+
+## Phase 4A — Advanced operations
+
+### 9. Approve the integration and theme commits and add three operations
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Verify and commit the two approved Phase 3B changes separately, extend the existing API and keypad, and test all seven operations in both themes.
+
+```text
+He revisado personalmente el resultado visual de la Fase 3B y los resultados de las verificaciones realizadas.
+
+Apruebo el diseño actual de ambos temas, la integración frontend-backend, la arquitectura y los resultados reportados de testing y cobertura.
+
+Quiero conservar la identidad visual actual durante las siguientes fases.
+
+==================================================
+1. AUTORIZACIÓN DE LOS COMMITS 5 Y 6
+==================================================
+
+Autorizo los siguientes dos commits independientes:
+
+Commit 5:
+feat: integrate calculator API and cover user interactions
+
+Commit 6:
+feat: add light and dark themes with persistent preferences
+
+Respeta la separación de cambios que preparaste entre staging y working tree.
+
+Ten especial cuidado con los archivos que aparecen como MM en git status.
+
+No utilices git add . indiscriminadamente antes del quinto commit.
+
+Verifica que cada commit represente un estado funcional y coherente del proyecto, incluyendo sus pruebas y documentación correspondientes.
+
+Antes de cada commit:
+
+- Revisa git diff --cached.
+- Ejecuta git diff --cached --check.
+- Comprueba que no existan archivos generados, credenciales o información privada.
+- Verifica que los cambios correspondan al commit adecuado.
+
+Después de ambos commits:
+
+- Muéstrame sus hashes.
+- Ejecuta git status.
+- Muéstrame git log --oneline.
+- Confirma que existan seis commits locales por delante del remoto, si este no ha cambiado.
+- Confirma que el working tree esté limpio.
+
+No ejecutes git push todavía.
+
+==================================================
+2. AUTORIZACIÓN FASE 4A — ADVANCED OPERATIONS
+==================================================
+
+Autorizo el desarrollo de las tres operaciones matemáticas opcionales solicitadas explícitamente por Sezzle.
+
+- Exponentiation.
+- Square Root.
+- Percentage.
+
+Antes de comenzar, considera el tiempo de desarrollo restante dentro de las 2–4 horas recomendadas por la empresa.
+
+Mantén la implementación sencilla y consistente con la arquitectura existente.
+
+No introduzcas dependencias externas innecesarias.
+
+==================================================
+3. BACKEND IMPLEMENTATION
+==================================================
+
+Extiende el paquete internal/calculator y la API existente.
+
+Conserva el endpoint:
+
+POST /api/calculate
+
+EXPONENTIATION:
+
+Operation: power
+Formula: a elevado a b
+Implementación: math.Pow
+
+Ejemplo:
+
+{
+  "operation": "power",
+  "a": 2,
+  "b": 3
+}
+
+Expected response:
+
+{
+  "result": 8
+}
+
+SQUARE ROOT:
+
+Operation: sqrt
+Formula: raíz cuadrada de a
+Implementación: math.Sqrt
+
+Será una operación unaria.
+
+Ejemplo:
+
+{
+  "operation": "sqrt",
+  "a": 81
+}
+
+Expected response:
+
+{
+  "result": 9
+}
+
+El segundo operando deberá omitirse para esta operación.
+
+PERCENTAGE:
+
+Operation: percentage
+Formula: a * (b / 100)
+
+Representará calcular el porcentaje b de una cantidad a.
+
+Ejemplo:
+
+{
+  "operation": "percentage",
+  "a": 200,
+  "b": 15
+}
+
+Expected response:
+
+{
+  "result": 30
+}
+
+Documenta claramente esta interpretación del porcentaje.
+
+Adapta las validaciones existentes para distinguir operaciones binarias y unarias sin duplicar lógica innecesariamente.
+
+==================================================
+4. MATHEMATICAL EDGE CASES
+==================================================
+
+Contempla y prueba:
+
+- Positive exponents.
+- Negative exponents.
+- Zero exponents.
+- Fractional exponents.
+- Negative bases.
+- Negative bases with fractional exponents.
+- Zero raised to a negative exponent.
+- Arithmetic overflow.
+- Non-finite results.
+- Square root of zero.
+- Square root of negative numbers.
+- Decimal square roots.
+- Zero percentage.
+- Negative percentages.
+- Percentages greater than 100.
+- Decimal percentages.
+- Missing operands.
+- Unexpected second operand for square root.
+
+Mantén la convención anteriormente acordada para 0 elevado a 0 y documéntala.
+
+Utiliza los códigos HTTP y el formato de errores establecidos previamente.
+
+==================================================
+5. FRONTEND IMPLEMENTATION
+==================================================
+
+Conserva el diseño aprobado de Light Mode y Dark Mode.
+
+Añade una fila horizontal de tres operaciones avanzadas entre el display y el teclado principal.
+
+Los botones serán:
+
+- xʸ
+- √
+- %
+
+Quiero que estos botones mantengan la estética existente y tengan un tamaño equilibrado respecto al teclado principal.
+
+Considera una apariencia ligeramente diferenciada para identificar las funciones avanzadas.
+
+Conserva:
+
+- Current visual identity.
+- Existing color palette.
+- Responsive layout.
+- Consistent spacing.
+- Accessibility.
+- Keyboard navigation.
+- Light and dark themes.
+- Existing interactions.
+
+Evita aumentar innecesariamente la altura de la calculadora.
+
+Comprueba especialmente la adaptación en pantallas pequeñas.
+
+==================================================
+6. USER INTERACTION
+==================================================
+
+Exponentiation:
+
+2 → xʸ → 3 → = → 8
+
+Square Root:
+
+81 → √ → 9
+
+Percentage:
+
+200 → % → 15 → = → 30
+
+La raíz cuadrada deberá ejecutarse inmediatamente sobre la entrada actual cuando corresponda.
+
+Define un comportamiento coherente para operaciones pendientes, resultados anteriores y recuperación de errores.
+
+Todas las operaciones matemáticas deberán continuar ejecutándose exclusivamente en el backend.
+
+Mantén la precisión original para cálculos posteriores.
+
+==================================================
+7. TESTING AND COVERAGE
+==================================================
+
+Amplía las pruebas existentes del backend y frontend.
+
+Incluye pruebas unitarias para:
+
+- Advanced arithmetic operations.
+- Domain errors.
+- Unary and binary operand validation.
+- HTTP status codes.
+- JSON requests and responses.
+- User interactions.
+- Error handling.
+- Reusing previous results.
+- Integration with existing operations.
+- Light and dark themes.
+
+Ejecuta nuevamente todas las pruebas y verificaciones de ambas aplicaciones.
+
+Backend:
+
+- gofmt
+- go test ./...
+- go vet ./...
+- go build ./...
+- Coverage report.
+
+Frontend:
+
+- npm test
+- npm run coverage
+- npm run lint
+- npm run build
+
+Evita regresiones funcionales y conserva una cobertura significativa.
+
+No introduzcas pruebas artificiales para incrementar porcentajes.
+
+==================================================
+8. FULL-STACK AND VISUAL VERIFICATION
+==================================================
+
+Ejecuta verificaciones reales de extremo a extremo mediante Chrome y Playwright cuando estén disponibles.
+
+Comprueba las siete operaciones matemáticas.
+
+Verifica que las nuevas operaciones generen solicitudes reales al backend.
+
+Comprueba ambos temas en:
+
+- 320 × 568.
+- 375 × 667.
+- 390 × 844.
+- 768 × 1024.
+- 1366 × 768.
+- 1920 × 1080.
+
+Revisa que no existan:
+
+- Overlapping elements.
+- Horizontal overflow.
+- Clipped results.
+- Unexpected console errors.
+- Layout regressions.
+- Problemas de accesibilidad.
+
+Obtén capturas de pantalla actualizadas en Light Mode y Dark Mode, tanto en escritorio como en móvil.
+
+==================================================
+9. DOCUMENTACIÓN
+==================================================
+
+Actualiza:
+
+- README.md.
+- COVERAGE.md.
+- PROMPTS.md.
+
+Documenta:
+
+- Las tres nuevas operaciones.
+- El contrato de las operaciones unarias y binarias.
+- Ejemplos de API.
+- Casos límite.
+- Supuestos matemáticos.
+- Resultados reales de cobertura.
+- Decisiones de diseño.
+
+Registra este prompt original completo.
+
+==================================================
+10. FINALIZACIÓN
+==================================================
+
+Al finalizar:
+
+- Explícame los cambios realizados.
+- Muéstrame los archivos modificados.
+- Presenta los resultados de las pruebas.
+- Presenta la cobertura actualizada.
+- Presenta las capturas de pantalla.
+- Indícame cómo probar personalmente las operaciones.
+- Explica las decisiones técnicas relevantes para una entrevista.
+- Deja ambos servidores funcionando para mi revisión, si es posible.
+
+Propón el siguiente commit:
+
+feat: add exponentiation, square root and percentage operations
+
+Espera mi aprobación antes de realizar este séptimo commit.
+
+No implementes Docker todavía.
+No ejecutes git push.
+No publiques el repositorio externamente.
+No agregues funcionalidades adicionales fuera del alcance acordado.
+
+Prioriza correctness, clarity and maintainability.
+
+Mantén la implementación proporcional al Technical Assessment de Sezzle.
+```
+
+### 10. Confirm the zero exponent convention
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Confirm the intended result of zero raised to zero.
+
+```text
+0⁰ = 1
+```

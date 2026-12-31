@@ -68,6 +68,21 @@ test('Enter finishes the calculation after switching themes with the mouse', asy
   expect(screen.getByRole('status', { name: 'Calculator display' })).toHaveTextContent(/^14$/)
 })
 
+test('keeps the selected power operation when switching from dark to light', async () => {
+  setSystemTheme(true)
+  const user = userEvent.setup()
+  const fetch = vi.fn().mockResolvedValue(Response.json({ result: 8 }))
+  vi.stubGlobal('fetch', fetch)
+  render(<Calculator />)
+  await user.keyboard('2')
+  await user.click(screen.getByRole('button', { name: 'Power' }))
+  await user.click(screen.getByRole('button', { name: 'Switch to light mode' }))
+  expect(screen.getByRole('button', { name: 'Power', pressed: true })).toBeVisible()
+  await user.keyboard('3{Enter}')
+  expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+  expect(screen.getByRole('status', { name: 'Calculator display' })).toHaveTextContent(/^8$/)
+})
+
 test('falls back to the system and can still switch if storage is blocked', async () => {
   setSystemTheme(true)
   vi.stubGlobal('localStorage', {

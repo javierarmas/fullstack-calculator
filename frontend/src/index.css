@@ -223,12 +223,14 @@ h1 {
 
 .keypad {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Three advanced keys or four regular keys share the same row width. */
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gap);
 }
 
 .key {
   --hover-bg: var(--key-hover);
+  grid-column: span 3;
   display: grid;
   place-items: center;
   min-height: clamp(3.25rem, 16vw, 4.125rem);
@@ -249,7 +251,38 @@ h1 {
 }
 
 .key[data-kind="zero"] {
-  grid-column: span 2;
+  grid-column: span 6;
+}
+
+.key[data-kind="advanced"] {
+  grid-column: span 4;
+  min-height: clamp(2.75rem, 12vw, 3rem);
+  background: var(--key-bg);
+  border-color: var(--operator-border);
+  color: var(--operator-ink);
+  --hover-bg: var(--operator-bg);
+  font-size: calc(var(--number-size) - 0.125rem);
+  font-weight: 600;
+}
+
+@media (max-height: 700px) {
+  :root {
+    --gap: 0.5rem;
+    --padding: 0.875rem;
+  }
+
+  main {
+    padding-block: 0.625rem;
+  }
+
+  .display {
+    min-height: clamp(6rem, 17svh, 7rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .key {
+    min-height: clamp(2.75rem, 9svh, 3.75rem);
+  }
 }
 
 .key[data-kind="decimal"] {

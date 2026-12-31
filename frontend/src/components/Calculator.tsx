@@ -5,7 +5,7 @@ import Keypad from './Keypad'
 import ThemeToggle from './ThemeToggle'
 
 export default function Calculator() {
-  const { value, expression, error, isLoading, selectedOperator, press } = useCalculator()
+  const { value, expression, error, isLoading, selectedOperator, canTakeRoot, press } = useCalculator()
 
   return (
     <section className="calculator" aria-labelledby="calculator-title">
@@ -15,7 +15,12 @@ export default function Calculator() {
         <ThemeToggle />
       </header>
       <Display value={value} expression={expression} error={error} isLoading={isLoading} />
-      <Keypad selectedOperator={selectedOperator} disabled={isLoading} onPress={press} />
+      <Keypad
+        selectedOperator={selectedOperator}
+        canTakeRoot={canTakeRoot}
+        disabled={isLoading}
+        onPress={press}
+      />
     </section>
   )
 }

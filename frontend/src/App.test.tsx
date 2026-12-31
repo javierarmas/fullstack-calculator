@@ -14,12 +14,13 @@ test('opens with an accessible calculator display showing zero', () => {
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
 })
 
-test('shows only the basic keypad controls in reading order', () => {
+test('shows advanced and basic controls in reading order', () => {
   render(<App />)
 
   const keypad = screen.getByRole('group', { name: 'Calculator keypad' })
   const buttons = within(keypad).getAllByRole('button')
   const labels = [
+    'Power', 'Square root', 'Percentage',
     'Clear', 'Toggle sign', 'Backspace', 'Divide',
     '7', '8', '9', 'Multiply',
     '4', '5', '6', 'Subtract',

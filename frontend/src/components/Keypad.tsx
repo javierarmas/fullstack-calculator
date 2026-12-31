@@ -4,6 +4,7 @@ import { operators, type CalculatorKey, type Operator } from '../types/calculato
 type KeypadProps = {
   selectedOperator?: Operator
   disabled?: boolean
+  canTakeRoot?: boolean
   onPress: (key: CalculatorKey) => void
 }
 
@@ -11,10 +12,13 @@ type Key = {
   action: CalculatorKey
   label?: string
   symbol?: ReactNode
-  kind?: 'utility' | 'equals' | 'zero' | 'decimal' | 'operator'
+  kind?: 'utility' | 'equals' | 'zero' | 'decimal' | 'operator' | 'advanced'
 }
 
 const keys: Key[] = [
+  { action: 'power', label: 'Power', symbol: 'xʸ', kind: 'advanced' },
+  { action: 'sqrt', label: 'Square root', symbol: '√', kind: 'advanced' },
+  { action: 'percentage', label: 'Percentage', symbol: '%', kind: 'advanced' },
   { action: 'clear', label: 'Clear', symbol: 'C', kind: 'utility' },
   { action: 'sign', label: 'Toggle sign', symbol: '±', kind: 'utility' },
   {
@@ -46,7 +50,7 @@ const keys: Key[] = [
   { action: 'equals', label: 'Equals', symbol: '=', kind: 'equals' },
 ]
 
-export default function Keypad({ selectedOperator, disabled, onPress }: KeypadProps) {
+export default function Keypad({ selectedOperator, disabled, canTakeRoot = true, onPress }: KeypadProps) {
   return (
     <div className="keypad" role="group" aria-label="Calculator keypad">
       {keys.map(({ action, label, symbol, kind }) => (
@@ -56,8 +60,8 @@ export default function Keypad({ selectedOperator, disabled, onPress }: KeypadPr
           className="key"
           data-kind={kind}
           aria-label={label}
-          aria-pressed={kind === 'operator' ? action === selectedOperator : undefined}
-          disabled={disabled && action !== 'clear'}
+          aria-pressed={action in operators ? action === selectedOperator : undefined}
+          disabled={(disabled && action !== 'clear') || (action === 'sqrt' && !canTakeRoot)}
           onClick={() => onPress(action)}
         >
           {symbol ?? action}
