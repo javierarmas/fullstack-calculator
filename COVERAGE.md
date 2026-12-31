@@ -8,16 +8,16 @@ The 44 frontend tests use Vitest and React Testing Library to exercise the keypa
 
 | Application | Metric | Covered | Total | Coverage |
 | --- | --- | ---: | ---: | ---: |
-| Go overall | Statements | 94 | 98 | 95.9% |
-| Go · `internal/api` | Statements | 64 | 65 | 98.5% |
+| Go overall | Statements | 98 | 106 | 92.5% |
+| Go · `internal/api` | Statements | 64 | 66 | 97.0% |
 | Go · `internal/calculator` | Statements | 26 | 26 | 100% |
-| Go · `main` package | Statements | 4 | 7 | 57.1% |
+| Go · `main` package | Statements | 8 | 14 | 57.1% |
 | React | Statements | 141 | 149 | 94.63% |
 | React | Branches | 158 | 173 | 91.32% |
 | React | Functions | 26 | 26 | 100% |
 | React | Lines | 123 | 127 | 96.85% |
 
-The Go total includes all three packages. The four uncovered statements start the server in `main()` and log a failed response write in `writeJSON`. Both application entry points are included in the totals.
+The Go total includes all three packages. Router tests cover serving HTML, CSS, JavaScript and SVG files and returning JSON 404 errors under `/api`. The default per-package measurement counts six startup statements in `main()`, one response-write error log and one statement in `api.NotFound` as uncovered. The router tests exercise `api.NotFound` from a different package, so that call does not contribute to the API package's coverage. Both application entry points are included in the totals.
 
 ## Live HTTP checks
 
@@ -25,7 +25,13 @@ Playwright drove Chrome through Vite and verified real POST requests to Go for a
 
 Both themes passed checks at 320 × 568, 375 × 667, 390 × 844, 768 × 1024, 1366 × 768 and 1920 × 1080. Checks covered long results, error messages, control sizes, overlap and overflow. Mobile devices were emulated. Chrome reported no unexpected console errors.
 
-The same 30 calculation requests passed against Go on port 8080 and through Vite on port 5173. These included valid calculations, missing operands, unexpected second operands, domain errors and overflow. Live checks ran separately from unit coverage.
+The same 30 calculation requests passed against the local Go server, through Vite and against Docker. These included valid calculations, missing operands, unexpected second operands, domain errors and overflow. Live checks ran separately from unit coverage.
+
+## Docker verification
+
+The [Docker commands](README.md#run-with-docker) built and started the application on Linux amd64. A second build reused the dependency and compilation layers. With both development processes stopped, the container served the HTML page, CSS, JavaScript, SVG and health endpoint. Unknown API paths returned JSON with HTTP 404, malformed JSON returned HTTP 400 and GET on the calculation endpoint returned HTTP 405. Docker reported one process running as UID/GID 65532 with no host mounts.
+
+Chrome and Playwright exercised all seven operations from the container, including division by zero, a negative square root, overflow, error recovery, result reuse, keyboard navigation and theme persistence. Both themes worked without unexpected console errors.
 
 ## Reproduce the results
 

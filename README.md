@@ -2,7 +2,24 @@
 
 This responsive calculator uses React and TypeScript for input. A Go REST API performs addition, subtraction, multiplication, division, exponentiation, square roots and percentages. Each completed operation sends one request to the backend.
 
-## Run locally
+## Run with Docker
+
+Use a running Docker Engine with Linux containers and BuildKit, such as Docker Desktop. The first build needs network access to download the official build images and npm dependencies. Only Docker and a free host port 8080 are required locally.
+
+From the repository root, run
+
+```sh
+docker build -t fullstack-calculator .
+docker run --rm -p 8080:8080 fullstack-calculator
+```
+
+Open [the calculator](http://localhost:8080/) and try `10 + 5 =`. The [health endpoint](http://localhost:8080/api/health) should return `{"status":"ok"}`. Press Ctrl+C in the terminal running the container to stop it. Docker removes the stopped container and keeps the image for reuse.
+
+The first stage installs locked dependencies with `npm ci` and builds the React frontend with Vite. The second compiles a standalone Go executable with CGO disabled. The final stage starts from `scratch` and contains only the executable and the built frontend. Go runs as UID/GID 65532 and serves both the UI and `/api` on port 8080. The browser uses relative URLs on the same origin.
+
+Rebuild the image after changing the source. For live frontend updates during development, use the two local processes below. Stop the container first to free port 8080.
+
+## Run locally without Docker
 
 Use Go 1.27 and Node.js 22.13 or newer in the Node 22 release line. The setup was tested with Go 1.27.5, Node.js 22.16.0 and npm 10.9.2.
 
@@ -120,7 +137,7 @@ The endpoint returns an `application/json` object with one `error` string on fai
 
 ## Design and precision
 
-- `backend/main.go` registers the routes and starts the server on the local loopback interface.
+- `backend/main.go` defaults to an API-only server on `127.0.0.1:8080`. Vite proxies `/api` in development. Docker passes `-addr=:8080 -static=/public` so Go accepts container traffic and serves production files with `http.FileServer`. Unknown API paths return a JSON 404 in both modes.
 - `internal/api` limits the body before decoding it, checks exact field names and maps domain errors to HTTP responses. Pointer fields distinguish a missing or null operand from zero.
 - `internal/calculator` keeps the unary `SquareRoot` function separate from binary arithmetic. Both use finite `float64` inputs and have no HTTP dependencies. The TypeScript request type uses the operation name to distinguish the two shapes.
 - The three advanced keys share the existing keypad and keyboard logic. A 12-column grid fits three advanced keys or four regular keys per row. Short screens use more compact spacing and keep 44-pixel minimum button heights.
@@ -136,7 +153,7 @@ The endpoint returns an `application/json` object with one `error` string on fai
 | `backend` | `go test ./...` | `go vet ./...`, `go build ./...` |
 | `frontend` | `npm test`, `npm run coverage` | `npm run lint`, `npm run build` |
 
-Statement coverage is 95.9% for Go and 94.63% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
+Statement coverage is 92.5% for Go and 94.63% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
 
 ## AI assistance
 

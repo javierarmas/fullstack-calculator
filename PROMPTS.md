@@ -2477,3 +2477,311 @@ Mantén la implementación proporcional al Technical Assessment de Sezzle.
 ```text
 0⁰ = 1
 ```
+
+## Phase 4B — Docker
+
+### 11. Approve advanced operations and package the full application
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Commit the approved operations, serve the production frontend and API from a single container, and verify Docker and local development workflows.
+
+```text
+He revisado los resultados de la Fase 4A y apruebo la implementación de las tres operaciones avanzadas, las decisiones técnicas y los resultados de las pruebas.
+
+Considero cerrado el alcance funcional de la calculadora. No agregaremos más funcionalidades.
+
+He verificado personalmente Docker Desktop y su funcionamiento mediante docker version, docker info y wsl --status.
+
+Mi entorno actual:
+
+- Docker Desktop 4.67.0.
+- Docker Engine 29.3.1.
+- Docker Buildx disponible.
+- WSL 2 funcionando.
+- Linux amd64.
+- Docker Engine running.
+
+No es necesario actualizar, reinstalar ni modificar Docker Desktop para comenzar.
+
+==================================================
+1. AUTORIZACIÓN DEL SÉPTIMO COMMIT
+==================================================
+
+Autorizo el siguiente commit:
+
+feat: add exponentiation, square root and percentage operations
+
+Antes de ejecutarlo:
+
+- Revisa los archivos modificados.
+- Ejecuta git diff --cached --check.
+- Verifica que los cambios correspondan a la Fase 4A.
+- Confirma que no existan credenciales ni archivos generados innecesarios.
+- Verifica que README.md, COVERAGE.md y PROMPTS.md estén actualizados.
+
+Después del commit:
+
+- Muéstrame el hash.
+- Ejecuta git status.
+- Ejecuta git log --oneline.
+- Confirma que el working tree esté limpio.
+
+No ejecutes git push todavía.
+
+==================================================
+2. AUTORIZACIÓN DE LA FASE 4B — DOCKER
+==================================================
+
+Autorizo el inicio de la Fase 4B.
+
+El requisito original de Sezzle es:
+
+"Optional: Dockerfile to run frontend + backend together."
+
+Implementa un único Dockerfile multi-stage ubicado en la raíz del repositorio que permita construir y ejecutar la aplicación completa.
+
+El evaluador deberá poder ejecutar:
+
+docker build -t fullstack-calculator .
+
+docker run --rm -p 8080:8080 fullstack-calculator
+
+Y acceder a la aplicación mediante:
+
+http://localhost:8080
+
+El frontend y backend deberán funcionar conjuntamente dentro de un único contenedor.
+
+También deben funcionar:
+
+GET /api/health
+POST /api/calculate
+
+Prioriza simplicidad, reproducibilidad, claridad y mantenibilidad.
+
+No necesitamos Docker Compose, Nginx, Kubernetes ni otros servicios adicionales.
+
+==================================================
+3. MULTI-STAGE DOCKERFILE
+==================================================
+
+Implementa tres etapas de construcción.
+
+STAGE 1 — FRONTEND BUILD
+
+- Imagen oficial estable de Node.js compatible con el proyecto.
+- Utilizar package-lock.json.
+- Ejecutar npm ci.
+- Aprovechar Docker layer caching.
+- Ejecutar npm run build.
+- Generar los archivos estáticos de producción.
+
+STAGE 2 — BACKEND BUILD
+
+- Imagen oficial estable de Go compatible con go.mod.
+- Compilar el backend.
+- Utilizar CGO_ENABLED=0 cuando corresponda.
+- Aprovechar Docker layer caching.
+- Generar un binario compatible con la imagen final.
+
+STAGE 3 — RUNTIME
+
+- Utilizar una imagen ligera y adecuada.
+- Incluir únicamente los archivos necesarios para ejecutar la aplicación.
+- Incorporar el binario compilado de Go.
+- Incorporar los archivos estáticos generados por React.
+- Ejecutar la aplicación como usuario sin privilegios.
+- Exponer el puerto 8080.
+- No incluir Node.js, npm ni herramientas de compilación en la imagen final.
+
+Utiliza versiones explícitas y compatibles de las imágenes base.
+
+Evita utilizar latest.
+
+No restrinjas innecesariamente la implementación a mi arquitectura local. Procura que el Dockerfile sea compatible con entornos amd64 y arm64 cuando las imágenes oficiales lo permitan.
+
+Justifica brevemente las decisiones técnicas.
+
+==================================================
+4. CONFIGURACIÓN DEL BACKEND
+==================================================
+
+Adapta el servidor HTTP de Go para servir los archivos estáticos generados por Vite.
+
+Mantén la estructura actual de la aplicación y las rutas existentes.
+
+Garantiza que:
+
+- La página principal cargue correctamente.
+- Los archivos CSS, JavaScript y SVG se sirvan correctamente.
+- Las rutas de la API continúen devolviendo JSON.
+- Las rutas desconocidas bajo /api no devuelvan el HTML del frontend.
+- El servidor sea accesible desde fuera del contenedor.
+- El frontend continúe utilizando rutas relativas.
+- No sea necesaria una configuración adicional de CORS.
+
+Mantén también el funcionamiento del entorno de desarrollo local con Vite y Go ejecutándose independientemente.
+
+Conserva intacta la lógica matemática siempre que sea posible.
+
+Utiliza la biblioteca estándar de Go.
+
+==================================================
+5. DOCKERIGNORE
+==================================================
+
+Crea un archivo .dockerignore en la raíz del proyecto.
+
+Excluye los archivos y directorios innecesarios para construir la imagen:
+
+- .git
+- node_modules
+- dist generado localmente
+- Coverage reports.
+- Temporary files.
+- Local executables.
+- Environment files.
+- Editor configurations.
+- Archivos innecesarios para el build.
+
+Verifica que no se excluyan archivos necesarios para construir el proyecto.
+
+==================================================
+6. BUILD Y EJECUCIÓN REAL
+==================================================
+
+Construye y ejecuta realmente la imagen Docker.
+
+Si el puerto 8080 está ocupado por el servidor local de desarrollo, detén únicamente los servidores de este proyecto iniciados anteriormente o utiliza temporalmente otro puerto del host.
+
+No detengas servicios ajenos al proyecto.
+
+Verifica:
+
+- Docker build exitoso.
+- Inicio correcto del contenedor.
+- Acceso al frontend desde el contenedor.
+- Carga correcta de archivos estáticos.
+- Funcionamiento de GET /api/health.
+- Funcionamiento de POST /api/calculate.
+- Funcionamiento de las siete operaciones matemáticas.
+- División entre cero.
+- Raíces cuadradas negativas.
+- Validación de solicitudes incorrectas.
+- Light Mode y Dark Mode.
+- Ejecución como usuario sin privilegios.
+
+Comprueba que el contenedor funcione independientemente de los servidores locales de desarrollo.
+
+Reporta el tamaño real de la imagen Docker.
+
+Cuando sea posible, utiliza Chrome y Playwright para verificar la aplicación completa ejecutándose desde Docker.
+
+No publiques la imagen en Docker Hub ni en ningún registro externo.
+
+No elimines imágenes, volúmenes, archivos personales ni configuraciones ajenas al proyecto.
+
+No ejecutes docker system prune.
+
+==================================================
+7. REGRESSION TESTING
+==================================================
+
+Ejecuta las verificaciones correspondientes para garantizar que los cambios no introduzcan regresiones.
+
+Backend:
+
+- gofmt
+- go test ./...
+- go vet ./...
+- go build ./...
+- Coverage report.
+
+Frontend:
+
+- npm test
+- npm run coverage
+- npm run lint
+- npm run build
+
+Si incorporas lógica para servir archivos estáticos, añade pruebas relevantes para ese comportamiento.
+
+Mantén una cobertura significativa sin introducir pruebas artificiales.
+
+==================================================
+8. DOCUMENTACIÓN
+==================================================
+
+Actualiza README.md incluyendo una sección clara de ejecución mediante Docker.
+
+Incluye:
+
+- Docker prerequisites.
+- Docker build instructions.
+- Docker run instructions.
+- Application URL.
+- How to stop the container.
+- Brief explanation of the multi-stage build.
+- Differences between local development and Docker execution.
+
+Quiero que la ejecución mediante Docker sea fácil de localizar para el evaluador dentro del README.
+
+Conserva también las instrucciones completas para ejecutar el proyecto sin Docker.
+
+Actualiza COVERAGE.md cuando corresponda.
+
+Actualiza PROMPTS.md incluyendo este prompt original completo.
+
+==================================================
+9. MENTORÍA TÉCNICA
+==================================================
+
+Explícame brevemente:
+
+- Qué es un multi-stage build.
+- Cómo funciona Docker layer caching.
+- Diferencia entre una imagen y un contenedor.
+- Por qué utilizamos npm ci.
+- Qué función cumple CGO_ENABLED=0.
+- Por qué ejecutar un contenedor como usuario sin privilegios.
+- Diferencia entre EXPOSE y port mapping.
+- Cómo puede Go servir el frontend directamente.
+- Por qué no necesitamos Nginx o Docker Compose.
+
+Incluye preguntas que podrían realizarme durante una entrevista técnica relacionadas con esta implementación.
+
+==================================================
+10. FINALIZACIÓN DE LA FASE 4B
+==================================================
+
+Al finalizar:
+
+- Muéstrame los archivos modificados.
+- Presenta el Dockerfile completo.
+- Presenta el .dockerignore.
+- Explica las decisiones técnicas.
+- Reporta el tamaño de la imagen.
+- Presenta los resultados reales del build y las pruebas.
+- Indícame cómo ejecutar personalmente la aplicación mediante Docker.
+- Deja el contenedor de este proyecto funcionando para mi revisión si es posible.
+- Indica cualquier limitación o problema encontrado.
+
+Propón el siguiente commit:
+
+chore: add multi-stage Docker build for full-stack deployment
+
+Espera mi aprobación antes de realizar el octavo commit.
+
+No avances todavía a la revisión final.
+No ejecutes git push.
+No publiques el repositorio.
+No publiques imágenes Docker.
+No agregues nuevas funcionalidades.
+
+Mantén la solución proporcional al assessment y recuerda priorizar correctness, clarity and maintainability.
+
+Si encuentras problemas de entorno que requieran demasiado tiempo, informa del problema para priorizar la revisión final dentro del tiempo recomendado por Sezzle.
+
+Comienza con el séptimo commit autorizado y posteriormente implementa la Fase 4B.
+```

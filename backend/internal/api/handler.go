@@ -20,6 +20,11 @@ type calculateRequest struct {
 	B         *float64 `json:"b"`
 }
 
+// NotFound keeps unknown API paths on the JSON error contract.
+func NotFound(w http.ResponseWriter, r *http.Request) {
+	writeError(w, http.StatusNotFound, "API endpoint not found")
+}
+
 // Health reports whether the HTTP server is running.
 func Health(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {

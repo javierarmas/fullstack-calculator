@@ -1,0 +1,15 @@
+# Send only the inputs required by the two builds.
+**
+!backend/go.mod
+!backend/main.go
+!backend/internal/**/*.go
+backend/internal/**/*_test.go
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/src/**/*.ts
+!frontend/src/**/*.tsx
+!frontend/src/**/*.css
+!frontend/src/**/*.svg
