@@ -31,6 +31,7 @@ With the backend running, Vite forwards requests under `/api` to Go. Both the [d
 - Use `±` to change the sign. Backspace removes the last character. After a result, an operator reuses it and a digit starts a new calculation.
 - Use the keyboard digits, decimal point, `+`, `-`, `*`, `/`, Enter or `=`. Tab and Shift+Tab move focus. Space activates a focused button.
 - Clear (`C` or Escape) resets the calculator and cancels any pending request. After an error, enter a replacement second operand or press `=` to retry.
+- Use the sun or moon button to switch themes without losing the current calculation. You can also Tab to the button and press Enter or Space. The initial theme follows the system setting unless you have saved a preference. If browser storage is unavailable, the selection lasts until you reload the page.
 
 ## API
 
@@ -108,15 +109,16 @@ The endpoint returns an `application/json` object with one `error` string on fai
 - The API preserves floating-point results without rounding for display. For example, adding 0.1 and 0.2 can yield 0.30000000000000004. A number outside the input range, such as `1e309`, fails decoding with HTTP 400. Arithmetic overflow from valid operands returns HTTP 422.
 - In `frontend/src`, the components render the interface, `useCalculator` manages local state and `calculatorApi` sends JSON using Fetch. The hook keeps editable text such as `12.` intact. It displays up to 12 significant digits and reuses the full numeric result for the next calculation.
 - Only one request can run at a time. An abort signal prevents a late response from replacing newer input after a reset.
+- `useTheme` keeps the visual preference separate from calculator state and saves manual selections in `localStorage` under `calculator-theme`. CSS custom properties define each palette and respect reduced motion.
 
 ## Verification
 
 | Directory | Tests | Additional checks |
 | --- | --- | --- |
 | `backend` | `go test ./...` | `go vet ./...`, `go build .` |
-| `frontend` | `npm test` | `npm run lint`, `npm run build` |
+| `frontend` | `npm test`, `npm run coverage` | `npm run lint`, `npm run build` |
 
-Statement coverage is 94.9% for Go and 94.78% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
+Statement coverage is 94.9% for Go and 95.65% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
 
 ## AI assistance
 

@@ -2072,3 +2072,42 @@ Recuerda mantener el alcance proporcional al assessment y priorizar correctness,
 
 Comienza ejecutando el cuarto commit autorizado y continúa con la Fase 3B.
 ```
+
+### 8. Resume Phase 3B after a session interruption
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Check the previous commit, preserve the staged integration and the separate theme changes, and finish verification and documentation.
+
+```text
+La sesión anterior se interrumpió porque se agotaron mis créditos de Codex mientras estabas trabajando en la Fase 3B.
+
+Ya podemos continuar.
+
+Antes de retomar el desarrollo:
+
+- Revisa el historial de nuestra conversación.
+- Inspecciona el estado actual del repositorio mediante git status, git diff y git log.
+- Identifica qué tareas completaste y cuáles quedaron pendientes.
+- Verifica si el cuarto commit autorizado ya fue realizado para evitar duplicarlo.
+- Comprueba que no existan archivos incompletos o inconsistencias provocadas por la interrupción.
+
+Continúa exactamente desde donde te quedaste, respetando todas las instrucciones del último prompt maestro de la Fase 3B, incluyendo:
+
+- Frontend interaction.
+- API integration.
+- Error handling.
+- Keyboard support.
+- Light Mode / Dark Mode.
+- Unit testing and coverage.
+- Full-stack integration testing.
+- Documentation and PROMPTS.md.
+
+Conserva todo el trabajo realizado correctamente hasta ahora. No reinicies el proyecto ni sobrescribas cambios válidos.
+
+Mantén las mismas restricciones y autorizaciones de Git previamente acordadas.
+
+No ejecutes git push ni realices los commits quinto y sexto sin mi aprobación.
+
+Continúa con las tareas pendientes hasta completar la Fase 3B y presenta el reporte final acordado.
+```
