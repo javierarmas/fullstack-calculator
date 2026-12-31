@@ -1,7 +1,10 @@
+import { useCalculator } from '../hooks/useCalculator'
 import Display from './Display'
 import Keypad from './Keypad'
 
 export default function Calculator() {
+  const { value, expression, error, isLoading, selectedOperator, press } = useCalculator()
+
   return (
     <section className="calculator" aria-labelledby="calculator-title">
       <header className="calculator-header">
@@ -10,8 +13,8 @@ export default function Calculator() {
         </svg>
         <h1 id="calculator-title">Calculator</h1>
       </header>
-      <Display value="0" />
-      <Keypad />
+      <Display value={value} expression={expression} error={error} isLoading={isLoading} />
+      <Keypad selectedOperator={selectedOperator} disabled={isLoading} onPress={press} />
     </section>
   )
 }

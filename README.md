@@ -1,6 +1,6 @@
 # Fullstack Calculator
 
-The Go API performs addition, subtraction, multiplication and division. The responsive React and TypeScript interface is ready for visual review. The keypad is a preview. Input handling and API integration are pending, so the display stays at zero. You can use the API directly or through the Vite development proxy.
+This responsive calculator uses React and TypeScript for input and a Go REST API for addition, subtraction, multiplication and division. Each completed operation sends one request to the backend.
 
 ## Run locally
 
@@ -21,9 +21,16 @@ npm ci
 npm run dev
 ```
 
-Open [the frontend](http://localhost:5173/) to review the display and keypad. The preview runs independently of Go. Use Tab to check focus order and Shift+Tab to move backward.
+Open [the calculator](http://localhost:5173/). Enter `10 + 5` and press Enter. The display should show `15`.
 
 With the backend running, Vite forwards requests under `/api` to Go. Both the [direct health check](http://127.0.0.1:8080/api/health) and the [proxied health check](http://localhost:5173/api/health) should return HTTP 200 and `{"status":"ok"}`.
+
+## Using the calculator
+
+- Enter a number, choose an operator, enter the second number and press `=`. Select another operator before the second number to replace the current operator. Finish the current calculation before starting another.
+- Use `±` to change the sign. Backspace removes the last character. After a result, an operator reuses it and a digit starts a new calculation.
+- Use the keyboard digits, decimal point, `+`, `-`, `*`, `/`, Enter or `=`. Tab and Shift+Tab move focus. Space activates a focused button.
+- Clear (`C` or Escape) resets the calculator and cancels any pending request. After an error, enter a replacement second operand or press `=` to retry.
 
 ## API
 
@@ -99,6 +106,8 @@ The endpoint returns an `application/json` object with one `error` string on fai
 - `internal/api` limits the body before decoding it, checks exact field names and maps domain errors to HTTP responses. Pointer fields distinguish a missing or null operand from zero.
 - `internal/calculator` accepts a case-sensitive operation name and two finite `float64` values. It has no HTTP dependencies. A single endpoint keeps the request and response format consistent across operations.
 - The API preserves floating-point results without rounding for display. For example, adding 0.1 and 0.2 can yield 0.30000000000000004. A number outside the input range, such as `1e309`, fails decoding with HTTP 400. Arithmetic overflow from valid operands returns HTTP 422.
+- In `frontend/src`, the components render the interface, `useCalculator` manages local state and `calculatorApi` sends JSON using Fetch. The hook keeps editable text such as `12.` intact. It displays up to 12 significant digits and reuses the full numeric result for the next calculation.
+- Only one request can run at a time. An abort signal prevents a late response from replacing newer input after a reset.
 
 ## Verification
 
@@ -107,7 +116,7 @@ The endpoint returns an `application/json` object with one `error` string on fai
 | `backend` | `go test ./...` | `go vet ./...`, `go build .` |
 | `frontend` | `npm test` | `npm run lint`, `npm run build` |
 
-Tests cover 94.9% of backend statements, including 100% of the calculator package and 98.2% of the API package. The frontend tests check rendering, key labels, tab order and presentation states. The [coverage report](COVERAGE.md) includes the initial frontend baseline from before the UI was built.
+Statement coverage is 94.9% for Go and 94.78% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
 
 ## AI assistance
 

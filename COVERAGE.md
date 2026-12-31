@@ -1,8 +1,10 @@
 # Coverage report
 
-## Backend API and frontend setup
+## Backend and frontend
 
-The Go suite includes 27 arithmetic cases and HTTP tests for both routes. The handler tests use `net/http/httptest` to check response bodies, status codes, headers, request validation, the 4096-byte limit and domain errors. A separate test checks that unexpected errors produce a generic HTTP 500 message. The frontend figures come from the initial React placeholder test, which checks the accessible heading in jsdom.
+The Go suite includes 27 arithmetic cases and HTTP tests for both routes. The handler tests use `net/http/httptest` to check response bodies, status codes, headers, request validation, the 4096-byte limit and domain errors. A separate test checks that unexpected errors produce a generic HTTP 500 message.
+
+Vitest and React Testing Library exercise the keypad, keyboard, display, precision, cancellation and recovery from failed requests. Fetch mocks check the HTTP contract without starting Go.
 
 | Application | Metric | Covered | Total | Coverage |
 | --- | --- | ---: | ---: | ---: |
@@ -10,14 +12,16 @@ The Go suite includes 27 arithmetic cases and HTTP tests for both routes. The ha
 | Go · `internal/api` | Statements | 56 | 57 | 98.2% |
 | Go · `internal/calculator` | Statements | 15 | 15 | 100% |
 | Go · `main` package | Statements | 4 | 7 | 57.1% |
-| React | Statements | 1 | 3 | 33.33% |
-| React | Lines | 1 | 3 | 33.33% |
-| React | Functions | 1 | 1 | 100% |
-| React | Branches | 0 | 0 | N/A |
+| React | Statements | 109 | 115 | 94.78% |
+| React | Branches | 114 | 127 | 89.76% |
+| React | Functions | 19 | 19 | 100% |
+| React | Lines | 94 | 98 | 95.91% |
 
-The Go total includes all three packages. The four uncovered statements start the server in `main()` and log a failed response write in `writeJSON`. Vitest displays 100% for zero branches, which is marked N/A above. Both application entry points are included in the totals.
+The Go total includes all three packages. The four uncovered statements start the server in `main()` and log a failed response write in `writeJSON`. Both application entry points are included in the totals.
 
 ## Live HTTP checks
+
+Chrome tests through Vite verified real POST requests for the four operations, negative operands, decimal precision, result reuse, division by zero and retry after starting an unavailable backend.
 
 The same 13 scenarios passed against Go on port 8080 and through Vite on port 5173. They covered health, the four operations, division by zero, overflow, a null operand, multiple objects, an unsupported method, an incorrect media type and requests of 4096 and 4097 bytes. These checks ran separately from the unit coverage measurement.
 

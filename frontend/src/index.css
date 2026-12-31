@@ -120,6 +120,15 @@ h1 {
   color: #ffbdc9;
 }
 
+.display:has(.display-error, .display-status) .display-value {
+  font-size: min(2rem, 8cqi);
+}
+
+.display-error,
+.display-status {
+  font-size: 0.875rem;
+}
+
 .display-expression:empty {
   display: none;
 }

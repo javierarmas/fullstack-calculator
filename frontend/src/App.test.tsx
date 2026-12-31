@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import App from './App'
 import Display from './components/Display'
 import Keypad from './components/Keypad'
@@ -57,10 +57,12 @@ test('announces loading and error messages when provided', () => {
 })
 
 test('identifies the selected operator and supports disabling the keypad', () => {
-  const { rerender } = render(<Keypad selectedOperator="divide" />)
+  const onPress = vi.fn()
+  const { rerender } = render(<Keypad selectedOperator="divide" onPress={onPress} />)
   expect(screen.getByRole('button', { pressed: true })).toHaveAccessibleName('Divide')
 
-  rerender(<Keypad disabled />)
+  rerender(<Keypad disabled onPress={onPress} />)
   expect(screen.queryByRole('button', { pressed: true })).not.toBeInTheDocument()
-  screen.getAllByRole('button').forEach((button) => expect(button).toBeDisabled())
+  expect(screen.getByRole('button', { name: 'Clear' })).toBeEnabled()
+  expect(screen.getByRole('button', { name: 'Equals' })).toBeDisabled()
 })

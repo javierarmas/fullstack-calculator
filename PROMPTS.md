@@ -1544,3 +1544,531 @@ Mantén el alcance y el tiempo recomendado del assessment.
 
 Comienza con el tercer commit autorizado y posteriormente desarrolla la Fase 3A.
 ```
+
+### 7. Interface commit, full-stack integration and theme preferences
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Commit the approved interface, connect the keypad and keyboard to Go, handle errors and cancellation, add persistent light and dark themes, and verify behavior through automated and browser tests.
+
+```text
+He revisado personalmente la interfaz visual de la calculadora y apruebo el resultado de la Fase 3A.
+
+Me gusta el diseño actual, la paleta de colores, la distribución de los botones, el display, las proporciones y la identidad visual.
+
+Quiero conservar este diseño e incorporar una pequeña mejora adicional: Light Mode / Dark Mode.
+
+==================================================
+1. AUTORIZACIÓN DEL CUARTO COMMIT
+==================================================
+
+Autorizo el siguiente commit correspondiente a la Fase 3A:
+
+feat: build responsive calculator interface
+
+Antes de ejecutarlo:
+
+- Revisa los archivos incluidos en staging.
+- Ejecuta git diff --cached --check.
+- Verifica que no existan archivos generados, información privada o credenciales.
+- Confirma que las pruebas, TypeScript, ESLint y el build continúen pasando.
+- Verifica que PROMPTS.md esté actualizado.
+
+Después del commit, muéstrame el hash y el resultado de git status.
+
+No ejecutes git push todavía.
+
+==================================================
+2. AUTORIZACIÓN DE LA FASE 3B
+==================================================
+
+Autorizo el inicio de la Fase 3B — Frontend Interaction, API Integration and Testing.
+
+El objetivo es convertir la interfaz actual en una calculadora completamente funcional, conectada con nuestro backend en Go.
+
+Mantén como prioridades:
+
+- Correctness.
+- Clarity.
+- Maintainability.
+- Clean and idiomatic React code.
+- Type safety.
+- Testability.
+- User experience.
+- Separation of concerns.
+
+Respeta los requisitos originales de Sezzle y el tiempo recomendado de desarrollo de 2 a 4 horas.
+
+==================================================
+3. ARQUITECTURA DEL FRONTEND
+==================================================
+
+Completa la arquitectura previamente acordada.
+
+Considera la siguiente estructura:
+
+frontend/src/
+├── api/
+│   ├── calculatorApi.ts
+│   └── calculatorApi.test.ts
+├── components/
+│   ├── Calculator.tsx
+│   ├── Calculator.test.tsx
+│   ├── Display.tsx
+│   ├── Keypad.tsx
+│   └── ThemeToggle.tsx
+├── hooks/
+│   ├── useCalculator.ts
+│   └── useTheme.ts
+├── types/
+│   └── calculator.ts
+├── test/
+│   └── setup.ts
+├── App.tsx
+├── App.test.tsx
+├── index.css
+└── main.tsx
+
+Adapta esta estructura si existe una alternativa más sencilla y mantenible.
+
+Responsabilidades:
+
+- Calculator: coordinación de componentes.
+- Display: presentación de entradas, expresiones, resultados y errores.
+- Keypad: presentación de controles e interacción.
+- ThemeToggle: cambio de tema visual.
+- useCalculator: estado y comportamiento de la calculadora.
+- useTheme: gestión de preferencias visuales.
+- calculatorApi: comunicación HTTP.
+- Types: contratos TypeScript compartidos.
+
+Evita abstracciones innecesarias, duplicación de responsabilidades y dependencias adicionales.
+
+Utiliza el estado local de React.
+
+==================================================
+4. INTEGRACIÓN CON LA API REST
+==================================================
+
+Utiliza Fetch API y el proxy existente de Vite.
+
+Endpoint:
+
+POST /api/calculate
+
+Body:
+
+{
+  "operation": "add",
+  "a": 10,
+  "b": 5
+}
+
+Successful response:
+
+{
+  "result": 15
+}
+
+Error response:
+
+{
+  "error": "Division by zero is not allowed"
+}
+
+Operaciones disponibles:
+
+- add
+- subtract
+- multiply
+- divide
+
+Utiliza rutas relativas y evita URLs hardcodeadas del entorno local.
+
+Todas las operaciones aritméticas deben ejecutarse en el backend de Go.
+
+El frontend será responsable de gestionar entradas, estado, validaciones de interfaz, comunicación HTTP y presentación de resultados.
+
+No utilices eval ni implementes operaciones matemáticas duplicadas en JavaScript.
+
+Define apropiadamente los tipos TypeScript de las solicitudes y respuestas.
+
+==================================================
+5. COMPORTAMIENTO DE LA CALCULADORA
+==================================================
+
+Implementa una experiencia intuitiva y consistente.
+
+Numeric input:
+
+- Introducción de dígitos del 0 al 9.
+- Soporte para múltiples dígitos.
+- Manejo correcto de ceros iniciales.
+- Soporte para números decimales.
+- Prevención de múltiples separadores decimales.
+- Conservación de entradas como 12. y 0.00.
+- Soporte para números negativos mediante ±.
+
+Operators:
+
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Selección visual del operador activo.
+- Sustitución del operador cuando se presionan operadores consecutivos.
+
+Utility controls:
+
+- C: restablecer completamente la calculadora.
+- Backspace: eliminar el último carácter.
+- ±: cambiar el signo.
+- =: ejecutar la operación mediante la API.
+
+Results:
+
+- Mostrar la expresión realizada en la sección secundaria del display.
+- Mostrar el resultado en la sección principal.
+- Permitir reutilizar el resultado anterior como primer operando.
+- Iniciar una nueva entrada al introducir números después de obtener un resultado.
+- Manejar correctamente resultados iguales a cero.
+- Evitar solicitudes incompletas.
+
+Mantén el modelo acordado de operaciones binarias individuales.
+
+No implementes evaluación de expresiones arbitrarias, jerarquía matemática ni paréntesis.
+
+==================================================
+6. PRECISIÓN Y PRESENTACIÓN NUMÉRICA
+==================================================
+
+Mantén la estrategia de precisión acordada.
+
+- Conservar la entrada editable como string.
+- Convertir a number al preparar la solicitud.
+- Validar que los operandos sean números finitos.
+- Mantener el resultado numérico original del backend para cálculos posteriores.
+- Aplicar formato únicamente para su presentación visual.
+- Mostrar hasta 12 cifras significativas cuando sea apropiado.
+- Utilizar notación científica cuando sea necesario.
+- Evitar desbordamientos visuales.
+- Evitar mostrar resultados como -0.
+
+Ejemplos esperados:
+
+0.1 + 0.2 → 0.3
+10 / 4 → 2.5
+1 / 3 → representación decimal apropiada
+0 * 5 → 0
+-5 * -3 → 15
+
+No redondear prematuramente los valores utilizados en operaciones posteriores.
+
+==================================================
+7. ESTADOS Y MANEJO DE ERRORES
+==================================================
+
+Implementa los estados funcionales correspondientes:
+
+- Initial.
+- Entering input.
+- Operator selected.
+- Entering second operand.
+- Loading.
+- Success.
+- Error.
+
+Gestiona correctamente:
+
+- Division by zero.
+- Invalid input.
+- Arithmetic overflow.
+- Backend unavailable.
+- Network errors.
+- Invalid API responses.
+- Unexpected server errors.
+
+Presenta mensajes claros, profesionales y en inglés.
+
+Permite que el usuario pueda recuperarse de un error sin recargar la página.
+
+Previene:
+
+- Multiple simultaneous requests.
+- Duplicate submissions.
+- Race conditions.
+- Respuestas antiguas que sobrescriban un estado reciente.
+- Estados inconsistentes durante solicitudes pendientes.
+
+Define un comportamiento predecible para limpiar la calculadora durante una solicitud.
+
+No utilices alert() para mostrar errores.
+
+==================================================
+8. KEYBOARD SUPPORT AND ACCESSIBILITY
+==================================================
+
+Implementa soporte para teclado físico:
+
+- 0–9: introducir números.
+- . : punto decimal.
+- + : addition.
+- - : subtraction.
+- * : multiplication.
+- / : division.
+- Enter o = : calcular.
+- Backspace: eliminar carácter.
+- Escape: limpiar.
+
+Reutiliza la misma lógica utilizada por los botones.
+
+Evita que una pulsación genere dos acciones cuando un botón tenga el foco.
+
+Respeta la navegación mediante Tab y Shift + Tab, así como los atajos normales del navegador.
+
+Conserva:
+
+- Semantic HTML.
+- Accessible labels.
+- Visible keyboard focus.
+- aria-pressed.
+- Accessible error messages.
+- Accessible loading states.
+- Reduced motion support.
+
+Actualiza o elimina el aria-disabled provisional de la Fase 3A para reflejar el estado funcional real.
+
+==================================================
+9. LIGHT MODE / DARK MODE
+==================================================
+
+Quiero incorporar una mejora adicional de experiencia de usuario mediante un selector de tema claro y oscuro.
+
+Esta funcionalidad es opcional y deberá implementarse después de asegurar el funcionamiento de los requisitos principales.
+
+LIGHT MODE:
+
+- Conserva el diseño visual actual.
+- Mantén los colores, proporciones, sombras, tipografía y distribución aprobados.
+- Sustituye las líneas diagonales decorativas de la esquina superior derecha del encabezado por un botón minimalista para cambiar el tema.
+
+DARK MODE:
+
+Quiero una estética moderna, elegante y profesional.
+
+- Fondo azul oscuro o gris carbón.
+- Superficie de la calculadora ligeramente más clara.
+- Display oscuro con el detalle geométrico actual.
+- Botones numéricos con tonos oscuros diferenciados.
+- Operadores con acentos violetas.
+- Texto claro de alto contraste.
+- Botón de igualdad destacado.
+- Sombras sutiles.
+- Identidad visual coherente con el Light Mode.
+
+Evita negro puro, efectos neón excesivos y elementos visuales innecesarios.
+
+IMPLEMENTACIÓN:
+
+- Botón con iconos SVG de sol y luna.
+- Detectar inicialmente prefers-color-scheme cuando no exista una preferencia guardada.
+- Permitir cambiar manualmente de tema.
+- Guardar la preferencia mediante localStorage.
+- Mantener la preferencia después de recargar la página.
+- Gestionar correctamente casos donde localStorage no esté disponible.
+- Utilizar CSS custom properties.
+- Implementar una transición suave de aproximadamente 200 ms.
+- Respetar prefers-reduced-motion.
+- Garantizar accesibilidad y contraste en ambos temas.
+- Utilizar aria-label apropiado para comunicar la acción del botón.
+- Evitar cambios de tamaño o desplazamientos del layout.
+- Mantener la operación actual al cambiar de tema.
+
+No agregues dependencias externas para implementar esta funcionalidad.
+
+Mantén la solución sencilla, reutilizable y proporcional al proyecto.
+
+==================================================
+10. UNIT TESTING AND CODE COVERAGE
+==================================================
+
+Implementa pruebas significativas utilizando:
+
+- Vitest.
+- React Testing Library.
+- user-event.
+- Fetch mocks.
+
+API CLIENT TESTS:
+
+- Successful requests.
+- Correct endpoint and HTTP method.
+- Correct request body.
+- Correct Content-Type.
+- Successful response parsing.
+- HTTP error responses.
+- Network failures.
+- Invalid response payloads.
+
+CALCULATOR TESTS:
+
+- Initial rendering.
+- Numeric input.
+- Multiple digits.
+- Decimal input.
+- Prevention of duplicate decimal points.
+- Negative numbers.
+- Arithmetic operations.
+- Operator selection and replacement.
+- Clear.
+- Backspace.
+- Successful results.
+- Zero results.
+- Previous result reuse.
+- New input after a result.
+- Division by zero.
+- Error recovery.
+- Loading states.
+- Duplicate submission prevention.
+- Keyboard support.
+
+THEME TESTS:
+
+- Initial system preference.
+- Switching between light and dark modes.
+- Persistence using localStorage.
+- Restoring saved preferences.
+- Preserving calculator state when changing themes.
+
+Prioriza pruebas de comportamiento observable desde la perspectiva del usuario.
+
+Evita depender excesivamente de detalles internos de implementación.
+
+Mantén las pruebas existentes de presentación y accesibilidad cuando sigan siendo válidas.
+
+Ejecuta:
+
+- npm test
+- npm run coverage
+- npm run lint
+- npm run build
+
+Mantén nuestro objetivo interno superior al 80% de cobertura de statements del frontend.
+
+Reporta también:
+
+- Statements.
+- Branches.
+- Functions.
+- Lines.
+
+No excluyas código artificialmente para mejorar las métricas.
+
+==================================================
+11. FULL-STACK INTEGRATION TESTING
+==================================================
+
+Además de las pruebas automatizadas con mocks, inicia realmente el backend de Go y el frontend de React.
+
+Utiliza Chrome y Playwright, como en la fase anterior, para realizar comprobaciones de extremo a extremo cuando estén disponibles.
+
+Verifica:
+
+- 10 + 5 = 15
+- 10 - 15 = -5
+- 12 * 8 = 96
+- 10 / 4 = 2.5
+- 0 / 5 = 0
+- 0.1 + 0.2 = 0.3
+- -5 * -3 = 15
+- 5 / 0 = error
+- Clear after error.
+- Reusing a previous result.
+- Keyboard interaction.
+- Backend unavailable and recovery.
+- Switching themes.
+- Theme persistence after page reload.
+
+Comprueba que las operaciones realmente generan solicitudes POST hacia /api/calculate y que los resultados provienen del backend.
+
+Verifica también:
+
+- Desktop layout.
+- Mobile layout.
+- Light mode.
+- Dark mode.
+- Long numeric results.
+- Error messages.
+- Loading state.
+- Absence of unexpected browser console errors.
+- Absence of layout overflow.
+
+Obtén capturas de pantalla de ambos temas en escritorio y móvil, incluyendo ejemplos con operaciones realizadas.
+
+Reporta únicamente las verificaciones que hayas ejecutado realmente.
+
+==================================================
+12. DOCUMENTACIÓN Y MENTORÍA
+==================================================
+
+Actualiza:
+
+- README.md.
+- COVERAGE.md.
+- PROMPTS.md.
+
+Incluye las métricas reales de cobertura de ambas aplicaciones y las instrucciones reproducibles.
+
+Registra este prompt original completo.
+
+Explícame brevemente:
+
+- Cómo funciona useCalculator.
+- Cómo gestionamos el estado en React.
+- Por qué utilizamos custom hooks.
+- Cómo funciona Fetch API.
+- Cómo utilizamos async/await.
+- Cómo gestionamos las respuestas HTTP.
+- Cómo evitamos solicitudes duplicadas.
+- Cómo funciona la persistencia del tema.
+- Cómo funcionan los mocks de las pruebas.
+- Cómo se comunican React y Go.
+- Qué decisiones técnicas debería saber defender en una entrevista.
+
+Mantén las explicaciones en español y el código, interfaz y documentación en inglés, excepto los prompts originales.
+
+==================================================
+13. FINALIZACIÓN DE LA FASE 3B
+==================================================
+
+Al finalizar:
+
+- Muéstrame los archivos creados y modificados.
+- Explícame la arquitectura resultante.
+- Presenta los resultados reales de las pruebas.
+- Presenta la cobertura del frontend y backend.
+- Muestra los resultados de las pruebas de integración.
+- Presenta capturas de pantalla de ambos temas.
+- Indícame cómo probar personalmente la aplicación.
+- Deja ambos servidores funcionando para mi revisión local, si es posible.
+- Indica cualquier limitación pendiente.
+- Propón preguntas técnicas de entrevista.
+
+Para mantener un historial de Git coherente, organiza los cambios para los siguientes commits:
+
+5. feat: integrate calculator API and cover user interactions
+
+6. feat: add light and dark themes with persistent preferences
+
+Espera mi aprobación antes de realizar estos dos commits.
+
+No avances a las operaciones matemáticas opcionales.
+No implementes Docker todavía.
+No modifiques innecesariamente el backend existente.
+No ejecutes git push.
+No publiques el proyecto externamente.
+
+Recuerda mantener el alcance proporcional al assessment y priorizar correctness, clarity and maintainability over extra features.
+
+Comienza ejecutando el cuarto commit autorizado y continúa con la Fase 3B.
+```

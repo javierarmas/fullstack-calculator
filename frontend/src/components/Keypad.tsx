@@ -1,23 +1,24 @@
 import type { ReactNode } from 'react'
-
-type Operator = 'add' | 'subtract' | 'multiply' | 'divide'
+import { operators, type CalculatorKey, type Operator } from '../types/calculator'
 
 type KeypadProps = {
   selectedOperator?: Operator
   disabled?: boolean
+  onPress: (key: CalculatorKey) => void
 }
 
 type Key = {
-  label: string
+  action: CalculatorKey
+  label?: string
   symbol?: ReactNode
-  operator?: Operator
-  kind?: 'utility' | 'equals' | 'zero' | 'decimal'
+  kind?: 'utility' | 'equals' | 'zero' | 'decimal' | 'operator'
 }
 
 const keys: Key[] = [
-  { label: 'Clear', symbol: 'C', kind: 'utility' },
-  { label: 'Toggle sign', symbol: '±', kind: 'utility' },
+  { action: 'clear', label: 'Clear', symbol: 'C', kind: 'utility' },
+  { action: 'sign', label: 'Toggle sign', symbol: '±', kind: 'utility' },
   {
+    action: 'backspace',
     label: 'Backspace',
     kind: 'utility',
     symbol: (
@@ -27,39 +28,39 @@ const keys: Key[] = [
       </svg>
     ),
   },
-  { label: 'Divide', symbol: '÷', operator: 'divide' },
-  { label: '7' },
-  { label: '8' },
-  { label: '9' },
-  { label: 'Multiply', symbol: '×', operator: 'multiply' },
-  { label: '4' },
-  { label: '5' },
-  { label: '6' },
-  { label: 'Subtract', symbol: '−', operator: 'subtract' },
-  { label: '1' },
-  { label: '2' },
-  { label: '3' },
-  { label: 'Add', symbol: '+', operator: 'add' },
-  { label: '0', kind: 'zero' },
-  { label: 'Decimal point', symbol: '.', kind: 'decimal' },
-  { label: 'Equals', symbol: '=', kind: 'equals' },
+  { action: 'divide', label: 'Divide', symbol: operators.divide, kind: 'operator' },
+  { action: '7' },
+  { action: '8' },
+  { action: '9' },
+  { action: 'multiply', label: 'Multiply', symbol: operators.multiply, kind: 'operator' },
+  { action: '4' },
+  { action: '5' },
+  { action: '6' },
+  { action: 'subtract', label: 'Subtract', symbol: operators.subtract, kind: 'operator' },
+  { action: '1' },
+  { action: '2' },
+  { action: '3' },
+  { action: 'add', label: 'Add', symbol: operators.add, kind: 'operator' },
+  { action: '0', kind: 'zero' },
+  { action: '.', label: 'Decimal point', kind: 'decimal' },
+  { action: 'equals', label: 'Equals', symbol: '=', kind: 'equals' },
 ]
 
-export default function Keypad({ selectedOperator, disabled }: KeypadProps) {
-  // Keep keys focusable for the UI preview while actions are unavailable.
+export default function Keypad({ selectedOperator, disabled, onPress }: KeypadProps) {
   return (
-    <div className="keypad" role="group" aria-label="Calculator keypad" aria-disabled="true">
-      {keys.map(({ label, symbol, operator, kind }) => (
+    <div className="keypad" role="group" aria-label="Calculator keypad">
+      {keys.map(({ action, label, symbol, kind }) => (
         <button
-          key={label}
+          key={action}
           type="button"
           className="key"
-          data-kind={operator ? 'operator' : kind}
+          data-kind={kind}
           aria-label={label}
-          aria-pressed={operator && operator === selectedOperator}
-          disabled={disabled}
+          aria-pressed={kind === 'operator' ? action === selectedOperator : undefined}
+          disabled={disabled && action !== 'clear'}
+          onClick={() => onPress(action)}
         >
-          {symbol ?? label}
+          {symbol ?? action}
         </button>
       ))}
     </div>
