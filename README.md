@@ -1,6 +1,6 @@
 # Fullstack Calculator
 
-A responsive calculator built for the Sezzle technical assessment. React handles input and displays results. A Go API performs all seven operations.
+A responsive full-stack calculator built with React, TypeScript, and Go. It supports seven arithmetic operations through a REST API, with input validation, automated testing, and Docker support.
 
 [Quick start with Docker](#quick-start-with-docker) · [Local development](#local-development) · [API reference](#api-reference) · [Coverage report](COVERAGE.md)
 
