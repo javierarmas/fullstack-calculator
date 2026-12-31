@@ -7,7 +7,7 @@ type State = {
   pending?: { first: string | number; operation: Operator }
   result?: number
   expression?: string
-  error?: string
+  error?: { action: 'sqrt' | 'equals'; message: string }
   isLoading?: boolean
 }
 
@@ -19,8 +19,7 @@ const shortcuts: Record<string, CalculatorKey> = {
   '.': '.', Enter: 'equals', '=': 'equals', Backspace: 'backspace', Escape: 'clear',
 }
 
-function formatValue(value: string | number) {
-  if (typeof value === 'string') return value === '-0' ? '0' : value
+function formatResult(value: number) {
   if (value === 0) return '0'
   // Strip fractional padding without converting the rounded exponent back to a number.
   const [digits, exponent] = value.toPrecision(12).split('e')
@@ -67,7 +66,8 @@ export function useCalculator() {
   // A square root can supply the second operand without rounding it for display.
   const current = result ?? entry
   const canTakeRoot = current !== '-' && (!pending || current !== '')
-  const first = pending ? formatValue(pending.first) : ''
+  // Keep reused operands precise in the expression. Only the main result is rounded.
+  const first = String(pending?.first ?? '')
   const base = pending?.operation === 'power' && first.startsWith('-') ? `(${first})` : first
   const expression = pending
     ? `${base} ${operators[pending.operation]}`
@@ -81,6 +81,8 @@ export function useCalculator() {
       return
     }
     if (request.current) return
+    // A failed root must not submit or replace the surrounding binary operation.
+    if (error?.action === 'sqrt' && (key === 'equals' || key in operators)) return
     if (key !== 'equals' && key !== 'sqrt') {
       setState(previous => edit(previous, key))
       return
@@ -90,16 +92,16 @@ export function useCalculator() {
     if (key === 'sqrt') {
       if (!canTakeRoot) return
       payload = { operation: 'sqrt', a: Number(current) }
-      completed = `√(${formatValue(current) || '0'}) =`
+      completed = `√(${current || '0'}) =`
     } else {
       if (!pending || current === '' || current === '-') return
       payload = { operation: pending.operation, a: Number(pending.first), b: Number(current) }
       completed = pending.operation === 'percentage'
-        ? `${formatValue(current)}% of ${first} =`
-        : `${expression} ${formatValue(current)} =`
+        ? `${current}% of ${first} =`
+        : `${expression} ${current} =`
     }
     if (!Number.isFinite(payload.a) || (payload.operation !== 'sqrt' && !Number.isFinite(payload.b))) {
-      setState({ ...state, error: 'Number out of range. Clear and try again.' })
+      setState({ ...state, error: { action: key, message: 'Number out of range. Clear and try again.' } })
       return
     }
 
@@ -113,7 +115,8 @@ export function useCalculator() {
       }
     } catch (cause) {
       if (!controller.signal.aborted) {
-        setState({ ...state, error: cause instanceof Error ? cause.message : 'Calculation failed.' })
+        const message = cause instanceof Error ? cause.message : 'Calculation failed.'
+        setState({ ...state, error: { action: key, message } })
       }
     } finally {
       if (request.current === controller) request.current = null
@@ -124,6 +127,11 @@ export function useCalculator() {
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return
     const key = /^\d$/.test(event.key) ? event.key as CalculatorKey : shortcuts[event.key]
     if (!key) return
+    if (event.target instanceof HTMLButtonElement) {
+      // Enter activates a focused control until the user resumes typing a calculation.
+      if (event.key === 'Enter') return
+      event.target.blur()
+    }
     event.preventDefault()
     void press(key)
   })
@@ -138,7 +146,7 @@ export function useCalculator() {
   }, [])
 
   return {
-    value: formatValue(current) || '0',
-    expression, selectedOperator: pending?.operation, canTakeRoot, isLoading, error, press,
+    value: result === undefined ? entry || '0' : formatResult(result),
+    expression, selectedOperator: pending?.operation, canTakeRoot, isLoading, error: error?.message, press,
   }
 }

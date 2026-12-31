@@ -52,6 +52,21 @@ test('changing theme with the keyboard keeps the pending calculation intact', as
   expect(fetch).not.toHaveBeenCalled()
 })
 
+test('Enter calculates after keyboard input resumes from the theme button', async () => {
+  setSystemTheme(false)
+  const user = userEvent.setup()
+  const fetch = vi.fn().mockResolvedValue(Response.json({ result: 5 }))
+  vi.stubGlobal('fetch', fetch)
+  render(<Calculator />)
+  await user.tab()
+  await user.keyboard('{Enter}')
+  expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+  await user.keyboard('2+3{Enter}')
+  expect(fetch).toHaveBeenCalledTimes(1)
+  expect(screen.getByRole('status', { name: 'Calculator display' })).toHaveTextContent(/^5$/)
+  expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+})
+
 test('Enter finishes the calculation after switching themes with the mouse', async () => {
   setSystemTheme(false)
   const user = userEvent.setup()

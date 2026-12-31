@@ -2785,3 +2785,586 @@ Si encuentras problemas de entorno que requieran demasiado tiempo, informa del p
 
 Comienza con el séptimo commit autorizado y posteriormente implementa la Fase 4B.
 ```
+
+## Final engineering review
+
+### 12. Approve Docker and review the assessment
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Commit the approved Docker work, verify the tracked project in isolation and assess correctness, maintainability, testing, documentation and submission readiness. Report findings before making further changes.
+
+```text
+He revisado los resultados de la Fase 4B y apruebo la implementación de Docker.
+
+Considero completado el alcance funcional del Technical Assessment de Sezzle, incluyendo los requisitos opcionales.
+
+No agregaremos nuevas funcionalidades.
+
+==================================================
+1. AUTORIZACIÓN DEL OCTAVO COMMIT
+==================================================
+
+Autorizo el siguiente commit:
+
+chore: add multi-stage Docker build for full-stack deployment
+
+Antes de ejecutarlo:
+
+- Revisa todos los archivos correspondientes a la Fase 4B.
+- Verifica git diff --cached.
+- Ejecuta git diff --cached --check.
+- Confirma que no existan credenciales, información privada, ejecutables o archivos generados innecesarios.
+- Verifica que Dockerfile y .dockerignore estén incluidos.
+- Comprueba que la documentación corresponda al estado actual del proyecto.
+
+Después del commit:
+
+- Muéstrame el hash.
+- Ejecuta git status.
+- Ejecuta git log --oneline.
+- Confirma que el working tree esté limpio.
+
+No ejecutes git push todavía.
+
+==================================================
+2. FINAL ENGINEERING REVIEW
+==================================================
+
+Quiero que ahora adoptes el rol de un Senior Software Engineer encargado de evaluar este repositorio para una posición de Junior Software Engineer en Sezzle.
+
+Realiza una revisión técnica objetiva, crítica e independiente de todo el proyecto.
+
+No asumas que las decisiones tomadas anteriormente son necesariamente correctas por haberlas implementado tú.
+
+Inspecciona directamente el código fuente completo, configuración, pruebas, documentación y Dockerfile.
+
+El objetivo es identificar problemas reales antes de entregar el assessment.
+
+Los criterios originales de la empresa son:
+
+- Correctness.
+- Clarity.
+- Maintainability.
+- Clean and idiomatic code.
+- Testable architecture.
+- Input validation.
+- Error handling.
+- Responsive design.
+- Unit testing.
+- Documentation.
+
+La empresa recomienda dedicar aproximadamente entre 2 y 4 horas al proyecto.
+
+Evalúa también si existe sobreingeniería para el alcance solicitado.
+
+No inventes ni estimes como hecho el tiempo real utilizado.
+
+==================================================
+3. BACKEND CODE REVIEW
+==================================================
+
+Revisa todos los archivos del backend.
+
+Evalúa:
+
+- Idiomatic Go.
+- Package organization.
+- Function responsibilities.
+- Naming conventions.
+- Readability.
+- Error handling.
+- HTTP handlers.
+- Mathematical correctness.
+- Input validation.
+- JSON serialization and deserialization.
+- HTTP status codes.
+- Floating-point handling.
+- Edge cases.
+- Separation of concerns.
+- Unnecessary complexity.
+- Code duplication.
+- Resource management.
+- Appropriate testing.
+
+Comprueba que la lógica matemática permanezca independiente de HTTP.
+
+Identifica cualquier código muerto, redundante, innecesario o difícil de justificar en una entrevista.
+
+==================================================
+4. FRONTEND CODE REVIEW
+==================================================
+
+Revisa todos los componentes, hooks, tipos, servicios, estilos y pruebas del frontend.
+
+Evalúa:
+
+- Idiomatic React.
+- TypeScript strict mode.
+- Component responsibilities.
+- Custom hooks.
+- State management.
+- API communication.
+- Async operations.
+- Error recovery.
+- Request cancellation.
+- Race conditions.
+- Numerical precision.
+- Keyboard behavior.
+- Accessibility.
+- Responsive design.
+- Dark and light modes.
+- CSS maintainability.
+- Unnecessary renders.
+- Code duplication.
+- Unnecessary abstractions.
+
+Confirma que todas las operaciones aritméticas se ejecuten en el backend.
+
+Revisa especialmente si useCalculator.ts mantiene una complejidad razonable.
+
+No introduzcas refactorizaciones únicamente por preferencias estilísticas.
+
+==================================================
+5. TESTING REVIEW
+==================================================
+
+Revisa críticamente la calidad de las pruebas existentes.
+
+Comprueba:
+
+- Que las aserciones validen comportamientos relevantes.
+- Que las pruebas no sean redundantes.
+- Que no dependan excesivamente de detalles internos.
+- Que no existan falsos positivos.
+- Que estén cubiertos los principales casos límite.
+- Que los mocks sean apropiados.
+- Que los errores HTTP se prueben correctamente.
+- Que las pruebas sean deterministas.
+- Que no existan exclusiones injustificadas de cobertura.
+
+Ejecuta nuevamente todas las pruebas de frontend y backend.
+
+Presenta las métricas finales reales.
+
+No agregues pruebas artificiales para alcanzar el 100%.
+
+==================================================
+6. DOCKER AND REPRODUCIBILITY REVIEW
+==================================================
+
+Revisa Dockerfile y .dockerignore.
+
+Comprueba:
+
+- Multi-stage build.
+- Image compatibility.
+- Dependency installation.
+- Layer caching.
+- Non-root execution.
+- Static file serving.
+- HTTP routing.
+- Port configuration.
+- Independence from local development servers.
+- Absence of unnecessary files.
+- Ease of execution.
+
+Realiza una comprobación desde una copia limpia del contenido versionado del repositorio en un directorio temporal separado.
+
+Esta comprobación es especialmente importante.
+
+Quiero simular la experiencia de un entrevistador que acaba de clonar el proyecto.
+
+Verifica que la aplicación pueda construirse y ejecutarse utilizando únicamente los archivos registrados en Git, sin depender de:
+
+- node_modules existentes.
+- Builds anteriores.
+- Archivos sin versionar.
+- Variables locales privadas.
+- Configuraciones personales.
+- Ejecutables generados previamente.
+
+Comprueba las instrucciones del README tanto para Docker como para ejecución local.
+
+Utiliza un puerto alternativo si es necesario para no afectar al contenedor existente.
+
+No realices operaciones destructivas ni elimines recursos ajenos al proyecto.
+
+==================================================
+7. README REVIEW
+==================================================
+
+Revisa README.md desde la perspectiva de un evaluador técnico.
+
+Debe estar escrito en inglés natural, profesional y conciso.
+
+Verifica que incluya:
+
+- Project overview.
+- Features.
+- Technology stack.
+- Prerequisites.
+- Quick start with Docker.
+- Local development instructions.
+- Frontend setup.
+- Backend setup.
+- API documentation.
+- Request and response examples.
+- Supported operations.
+- Error handling.
+- Testing instructions.
+- Coverage summary.
+- Architecture and design decisions.
+- Mathematical assumptions.
+- Known limitations.
+- AI assistance disclosure.
+- Reference to PROMPTS.md and COVERAGE.md.
+
+Comprueba que todos los comandos sean correctos y reproducibles.
+
+Evita documentación excesivamente extensa, redundante o con lenguaje promocional.
+
+Considera si sería beneficioso incluir una captura real de la calculadora en el README, pero no realices todavía ese cambio.
+
+==================================================
+8. AI PROMPTS AND TRANSPARENCY
+==================================================
+
+Sezzle solicita explícitamente compartir los prompts utilizados.
+
+Revisa PROMPTS.md y comprueba:
+
+- Que los prompts originales estén registrados.
+- Que se identifiquen las herramientas utilizadas.
+- Que exista transparencia sobre ChatGPT y Codex.
+- Que no se hayan inventado prompts.
+- Que no existan credenciales, enlaces personales de entrega, datos privados o información innecesaria del reclutador.
+- Que el documento sea legible y esté organizado.
+
+Identifica qué prompts anteriores de ChatGPT siguen pendientes de proporcionar.
+
+No inventes ni reconstruyas prompts ausentes.
+
+Registra este prompt de revisión final.
+
+==================================================
+9. GIT REPOSITORY REVIEW
+==================================================
+
+Inspecciona:
+
+- Git history.
+- Commit messages.
+- Repository structure.
+- Tracked files.
+- .gitignore.
+- .dockerignore.
+- Consistencia de nombres.
+- Archivos innecesarios.
+- Posibles datos sensibles.
+- Referencias a rutas locales específicas de mi computadora.
+
+Comprueba que el repositorio sea apropiado para compartir con un equipo de ingeniería externo.
+
+No modifiques el historial de Git.
+No realices rebase.
+No hagas squash.
+No ejecutes git push.
+No cambies la visibilidad del repositorio.
+
+==================================================
+10. ASSESSMENT REQUIREMENTS CHECKLIST
+==================================================
+
+Compara el proyecto completo contra los requisitos originales de Sezzle.
+
+Clasifica cada requisito como:
+
+- Fully satisfied.
+- Partially satisfied.
+- Missing.
+- Optional completed.
+- Pending external submission.
+
+Incluye evidencia concreta de los archivos, pruebas o funcionalidades que justifican cada evaluación.
+
+==================================================
+11. FINAL REVIEW REPORT
+==================================================
+
+Presenta un informe final en español.
+
+Clasifica los hallazgos según su importancia:
+
+CRITICAL:
+Problemas que impedirían ejecutar el proyecto o incumplimientos importantes.
+
+HIGH:
+Errores funcionales o decisiones que podrían afectar significativamente la evaluación.
+
+MEDIUM:
+Problemas reales de mantenibilidad, claridad o experiencia de usuario.
+
+LOW:
+Mejoras menores que aporten valor concreto.
+
+Para cada hallazgo incluye:
+
+- Archivo afectado.
+- Descripción del problema.
+- Impacto.
+- Solución recomendada.
+- Si merece la pena corregirlo antes de entregar.
+
+Evalúa también:
+
+- Correctness.
+- Code quality.
+- Architecture.
+- Maintainability.
+- Testing.
+- Documentation.
+- User experience.
+- Docker implementation.
+- Overall assessment compliance.
+
+Sé objetivo y evita elogios genéricos.
+
+No propongas cambios únicamente para hacer el proyecto más complejo.
+
+Si el repositorio está listo para entregarse desde el punto de vista técnico, indícalo claramente.
+
+==================================================
+12. RESTRICCIONES DE ESTA REVISIÓN
+==================================================
+
+Esta fase será principalmente de revisión y diagnóstico.
+
+Puedes ejecutar pruebas, builds y verificaciones necesarias.
+
+Después del octavo commit, no modifiques todavía el código fuente ni la configuración sin mi aprobación.
+
+Puedes actualizar PROMPTS.md para registrar esta solicitud.
+
+No realices commits adicionales.
+No ejecutes git push.
+No publiques el repositorio.
+No envíes la solución a Sezzle.
+
+Espera mi revisión del informe final antes de implementar correcciones adicionales.
+
+Quiero asegurarme de que el proyecto sea profesional, funcional, mantenible y apropiado para una posición de Junior Software Engineer.
+
+Evita extender innecesariamente el trabajo y prioriza los hallazgos que realmente puedan afectar la entrega.
+```
+
+## Final functional corrections
+
+### 13. Resolve calculator interaction issues and verify the updated build
+
+**Tool:** OpenAI Codex
+
+**Purpose:** Reproduce and fix the confirmed calculator issues, add regression tests, check the rebuilt container and refresh coverage before submission.
+
+```text
+He revisado tu informe final de ingeniería y apruebo realizar una última fase de correcciones funcionales antes de preparar la entrega a Sezzle.
+
+Estoy satisfecho con la arquitectura, tecnologías, implementación de Docker, cobertura y alcance funcional actual.
+
+No queremos introducir nuevas funcionalidades ni ampliar innecesariamente el proyecto.
+
+==================================================
+1. FINAL FUNCTIONAL CORRECTIONS
+==================================================
+
+Autorizo exclusivamente las correcciones funcionales identificadas durante la revisión final.
+
+Antes de modificar el código, reproduce los problemas detectados y confirma su causa.
+
+Prioriza los siguientes hallazgos:
+
+P1 — CORREGIR
+
+1. Recuperación después de errores de raíz cuadrada, especialmente cuando existe una operación binaria pendiente.
+
+2. Conflicto de la tecla Enter después de cambiar el tema mediante navegación por teclado.
+
+3. Corrección de la entrada después de un error de operación unaria.
+
+4. Incorporación de pruebas de regresión que reproduzcan los problemas anteriores.
+
+P2 — REVISAR Y CORREGIR CUANDO CORRESPONDA
+
+5. Comportamiento del botón ± sobre el valor cero.
+
+6. Presentación de precisión en cálculos consecutivos.
+
+7. Sustitución de comparaciones textuales frágiles de JSON en pruebas por comparaciones semánticas cuando corresponda.
+
+Evalúa cada hallazgo individualmente y aplica únicamente modificaciones justificadas.
+
+==================================================
+2. EXPECTED BEHAVIOR
+==================================================
+
+La calculadora deberá mantener un comportamiento coherente ante:
+
+- Negative square root errors.
+- Pending binary operations.
+- Error recovery without reloading the page.
+- Changing themes during a calculation.
+- Keyboard navigation followed by Enter.
+- Reusing previous results.
+- Sign changes involving zero.
+- Decimal inputs such as -0.5.
+- Consecutive calculations.
+- Numerical precision and formatting.
+
+Conserva el resultado numérico original del backend para operaciones posteriores.
+
+Evita modificar la precisión matemática únicamente para solucionar problemas visuales.
+
+Preserva la accesibilidad de los botones y su comportamiento nativo mediante teclado.
+
+==================================================
+3. CODE QUALITY
+==================================================
+
+Mantén todas las decisiones arquitectónicas actuales que funcionan correctamente.
+
+Prioriza:
+
+- Correctness.
+- Clarity.
+- Maintainability.
+- Simplicity.
+- Readability.
+- Testability.
+
+Revisa especialmente useCalculator.ts.
+
+Si puedes simplificar alguna parte relacionada directamente con los errores encontrados, hazlo de manera localizada y justificada.
+
+No realices refactorizaciones amplias ni cambios puramente estéticos.
+
+No agregues dependencias.
+
+No actualices ESLint durante esta fase.
+
+No implementes todavía validaciones adicionales para claves JSON duplicadas, salvo que demuestres un problema relevante para los requisitos del assessment.
+
+==================================================
+4. REGRESSION TESTING
+==================================================
+
+Para cada problema funcional confirmado:
+
+- Crea una prueba que reproduzca el comportamiento incorrecto.
+- Comprueba que falle antes de la corrección cuando sea posible.
+- Implementa la corrección mínima necesaria.
+- Comprueba que la prueba pase posteriormente.
+- Verifica que no existan regresiones.
+
+Ejecuta nuevamente:
+
+Frontend:
+
+- npm test
+- npm run coverage
+- npm run lint
+- npm run build
+
+Backend:
+
+- gofmt
+- go test ./...
+- go vet ./...
+- go build ./...
+- Coverage report.
+
+Mantén las pruebas existentes válidas.
+
+No modifiques las expectativas de las pruebas únicamente para conseguir que pasen.
+
+==================================================
+5. FULL-STACK AND DOCKER VERIFICATION
+==================================================
+
+Verifica nuevamente el funcionamiento completo de la aplicación.
+
+Reconstruye la imagen Docker para incluir las correcciones realizadas.
+
+Asegúrate de probar la nueva imagen y no una versión anterior del contenedor.
+
+Comprueba mediante el navegador cuando sea posible:
+
+- Las siete operaciones matemáticas.
+- Los errores corregidos.
+- La recuperación después de errores.
+- Keyboard interactions.
+- Light and Dark Mode.
+- Responsive layout.
+- Consecutive calculations.
+- Long decimal results.
+- Absence of unexpected console errors.
+
+Mantén el diseño visual actual.
+
+No realices cambios innecesarios en Dockerfile ni en .dockerignore.
+
+==================================================
+6. DOCUMENTATION AND COVERAGE
+==================================================
+
+Actualiza COVERAGE.md con las métricas reales y vigentes después de las correcciones.
+
+Actualiza los porcentajes correspondientes del README si han cambiado.
+
+Registra este prompt completo en PROMPTS.md.
+
+La revisión editorial definitiva del README, las capturas de pantalla y la recopilación de prompts anteriores de ChatGPT se realizarán en la siguiente etapa.
+
+==================================================
+7. FINAL REPORT
+==================================================
+
+Al finalizar, presenta un informe conciso que incluya:
+
+- Problemas reproducidos.
+- Causa raíz de cada problema.
+- Correcciones realizadas.
+- Archivos modificados.
+- Pruebas de regresión incorporadas.
+- Resultados finales del frontend.
+- Resultados finales del backend.
+- Cobertura actualizada.
+- Resultado del Docker build y ejecución.
+- Verificaciones realizadas en navegador.
+- Posibles problemas funcionales pendientes.
+
+Explica si consideras que existe algún defecto relevante que todavía deba corregirse antes de entregar.
+
+Sé objetivo y evita proponer modificaciones que no aporten valor concreto al assessment.
+
+==================================================
+8. GIT RESTRICTIONS
+==================================================
+
+Actualmente tenemos ocho commits locales.
+
+Al finalizar, propón el siguiente commit:
+
+fix: improve calculator error recovery and keyboard interactions
+
+No ejecutes el noveno commit sin mi aprobación.
+
+No ejecutes git push.
+No modifiques el historial.
+No cambies la visibilidad del repositorio.
+No publiques imágenes Docker.
+No envíes la solución a Sezzle.
+
+Esperaremos a completar la documentación definitiva antes de publicar.
+
+El objetivo es cerrar todos los problemas funcionales relevantes y dejar la aplicación lista para la entrega, respetando el alcance y el tiempo recomendado por Sezzle.
+```

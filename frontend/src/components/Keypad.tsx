@@ -62,7 +62,10 @@ export default function Keypad({ selectedOperator, disabled, canTakeRoot = true,
           aria-label={label}
           aria-pressed={action in operators ? action === selectedOperator : undefined}
           disabled={(disabled && action !== 'clear') || (action === 'sqrt' && !canTakeRoot)}
-          onClick={() => onPress(action)}
+          onClick={event => {
+            if (event.detail > 0) event.currentTarget.blur()
+            onPress(action)
+          }}
         >
           {symbol ?? action}
         </button>

@@ -21,9 +21,10 @@ test('posts a JSON calculation and returns the numeric result', async () => {
   expect(fetch).toHaveBeenCalledWith('/api/calculate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(request),
+    body: expect.any(String),
     signal,
   })
+  expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual(request)
 })
 
 test.each([400, 422])('reports the API message for HTTP %i', async status => {

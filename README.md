@@ -153,7 +153,7 @@ The endpoint returns an `application/json` object with one `error` string on fai
 | `backend` | `go test ./...` | `go vet ./...`, `go build ./...` |
 | `frontend` | `npm test`, `npm run coverage` | `npm run lint`, `npm run build` |
 
-Statement coverage is 92.5% for Go and 94.63% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
+Statement coverage is 92.5% for Go and 95.45% for the frontend. See the [coverage report](COVERAGE.md) for the full metrics and reproduction commands.
 
 ## AI assistance
 

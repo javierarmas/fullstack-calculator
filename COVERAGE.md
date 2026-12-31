@@ -4,7 +4,7 @@
 
 The Go suite includes 49 arithmetic cases and HTTP tests for both routes. Arithmetic tests cover all seven operations, including 0⁰, fractional and negative exponents, negative radicands, percentage rates outside 0–100 and overflow. The handler tests use `net/http/httptest` to check JSON, status codes, headers, unary and binary operand requirements, the 4096-byte limit and domain errors. A separate test checks that unexpected errors produce a generic HTTP 500 message.
 
-The 44 frontend tests use Vitest and React Testing Library to exercise the keypad, keyboard, display, precision, cancellation and recovery from failed requests. They check immediate roots, reuse of unrounded results, percentage order and changes of theme during a calculation. Fetch mocks verify both request shapes without starting Go.
+The 51 frontend tests use Vitest and React Testing Library to exercise the keypad, keyboard, display, precision, cancellation and recovery from failed requests. They check recovery from a failed square root with a pending operation, sign changes while editing zero, reuse of unrounded results, percentage order and keyboard input after switching themes. Fetch mocks verify both request shapes without starting Go.
 
 | Application | Metric | Covered | Total | Coverage |
 | --- | --- | ---: | ---: | ---: |
@@ -12,10 +12,10 @@ The 44 frontend tests use Vitest and React Testing Library to exercise the keypa
 | Go · `internal/api` | Statements | 64 | 66 | 97.0% |
 | Go · `internal/calculator` | Statements | 26 | 26 | 100% |
 | Go · `main` package | Statements | 8 | 14 | 57.1% |
-| React | Statements | 141 | 149 | 94.63% |
-| React | Branches | 158 | 173 | 91.32% |
-| React | Functions | 26 | 26 | 100% |
-| React | Lines | 123 | 127 | 96.85% |
+| React | Statements | 147 | 154 | 95.45% |
+| React | Branches | 167 | 180 | 92.77% |
+| React | Functions | 25 | 25 | 100% |
+| React | Lines | 127 | 131 | 96.94% |
 
 The Go total includes all three packages. Router tests cover serving HTML, CSS, JavaScript and SVG files and returning JSON 404 errors under `/api`. The default per-package measurement counts six startup statements in `main()`, one response-write error log and one statement in `api.NotFound` as uncovered. The router tests exercise `api.NotFound` from a different package, so that call does not contribute to the API package's coverage. Both application entry points are included in the totals.
 

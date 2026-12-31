@@ -6,6 +6,7 @@ import Calculator from './Calculator'
 const fetchMock = vi.fn<typeof fetch>()
 const display = () => screen.getByRole('status', { name: 'Calculator display' })
 const button = (name: string) => screen.getByRole('button', { name })
+const requestBody = (index = 0) => JSON.parse(String(fetchMock.mock.calls[index][1]?.body))
 
 function setup() {
   const user = userEvent.setup()
@@ -19,6 +20,14 @@ beforeEach(() => {
 })
 
 afterEach(() => vi.unstubAllGlobals())
+
+test('lets Enter and Space activate a keyboard-focused keypad button', async () => {
+  const user = setup()
+  button('7').focus()
+  await user.keyboard('{Enter} ')
+  expect(display().textContent).toBe('77')
+  expect(fetchMock).not.toHaveBeenCalled()
+})
 
 test('keeps editable decimals and removes leading zeros and extra separators', async () => {
   const user = setup()
@@ -41,7 +50,7 @@ test('uses the same actions for keypad clicks and keyboard input, including nega
   for (const label of ['5', 'Toggle sign', 'Multiply', 'Toggle sign', '3', 'Equals']) {
     await user.click(button(label))
   }
-  expect(fetchMock.mock.calls[0][1]?.body).toBe(JSON.stringify({ operation: 'multiply', a: -5, b: -3 }))
+  expect(requestBody()).toEqual({ operation: 'multiply', a: -5, b: -3 })
   expect(screen.getByText('-5 × -3 =')).toBeVisible()
   expect(display()).toHaveTextContent(/^15$/)
   await user.keyboard('2')
@@ -62,7 +71,7 @@ test.each([
   fetchMock.mockResolvedValueOnce(Response.json({ result }))
   await user.keyboard(keys + '{Enter}')
   expect(fetchMock).toHaveBeenCalledTimes(1)
-  expect(fetchMock.mock.calls[0][1]?.body).toBe(JSON.stringify({ operation, a, b }))
+  expect(requestBody()).toEqual({ operation, a, b })
   expect(display().textContent).toBe(String(result))
 })
 
@@ -82,7 +91,7 @@ test('uses power on a negative base and reuses the result as a percentage amount
   await user.keyboard('25=')
   expect(screen.getByText('25% of 16 =')).toBeVisible()
   expect(display().textContent).toBe('4')
-  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({ operation: 'percentage', a: 16, b: 25 })
+  expect(requestBody(1)).toEqual({ operation: 'percentage', a: 16, b: 25 })
 })
 
 test('takes a square root immediately and can take the root of a previous result', async () => {
@@ -111,7 +120,7 @@ test('preserves a pending operation and sends the unrounded root as its second o
   expect(screen.getByText('10 +')).toBeVisible()
   expect(display().textContent).toBe('1.41421356237')
   await user.keyboard('{Enter}')
-  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({
+  expect(requestBody(1)).toEqual({
     operation: 'add', a: 10, b: 1.4142135623730951,
   })
   expect(display().textContent).toBe('11.4142135624')
@@ -130,7 +139,76 @@ test('corrects a negative radicand after a domain error', async () => {
   await user.click(button('Square root'))
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   expect(display().textContent).toBe('3')
-  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({ operation: 'sqrt', a: 9 })
+  expect(requestBody(1)).toEqual({ operation: 'sqrt', a: 9 })
+})
+
+test('keeps a failed root editable instead of silently starting an operation with zero', async () => {
+  const user = setup()
+  const error = 'Square root requires a non-negative number'
+  fetchMock.mockResolvedValueOnce(Response.json({ error }, { status: 422 }))
+    .mockResolvedValueOnce(Response.json({ result: 4 }))
+  await user.keyboard('9')
+  await user.click(button('Toggle sign'))
+  await user.click(button('Square root'))
+  await user.keyboard('+')
+  expect(screen.getByRole('alert')).toHaveTextContent(error)
+  expect(display().textContent).toBe('-9')
+  expect(button('Add')).toHaveAttribute('aria-pressed', 'false')
+  await user.keyboard('16')
+  await user.click(button('Square root'))
+  expect(requestBody(1)).toEqual({ operation: 'sqrt', a: 16 })
+  expect(display().textContent).toBe('4')
+})
+
+test('blocks equals after a failed root until the pending operand is corrected', async () => {
+  const user = setup()
+  const error = 'Square root requires a non-negative number'
+  fetchMock.mockResolvedValueOnce(Response.json({ error }, { status: 422 }))
+    .mockResolvedValueOnce(Response.json({ result: 3 }))
+    .mockResolvedValueOnce(Response.json({ result: 8 }))
+  await user.keyboard('5+9')
+  await user.click(button('Toggle sign'))
+  await user.click(button('Square root'))
+  await user.keyboard('{Enter}')
+  await user.click(button('Equals'))
+  await user.click(button('Multiply'))
+  expect(fetchMock).toHaveBeenCalledTimes(1)
+  expect(screen.getByRole('alert')).toHaveTextContent(error)
+  expect(screen.getByText('5 +')).toBeVisible()
+  await user.click(button('Toggle sign'))
+  await user.click(button('Square root'))
+  expect(requestBody(1)).toEqual({ operation: 'sqrt', a: 9 })
+  await user.keyboard('{Enter}')
+  expect(requestBody(2)).toEqual({ operation: 'add', a: 5, b: 3 })
+  expect(display().textContent).toBe('8')
+})
+
+test('allows backspace and replacement after a failed root without losing the first operand', async () => {
+  const user = setup()
+  fetchMock.mockResolvedValueOnce(Response.json({ error: 'Negative radicand' }, { status: 422 }))
+    .mockResolvedValueOnce(Response.json({ result: 7 }))
+  await user.keyboard('5+9')
+  await user.click(button('Toggle sign'))
+  await user.click(button('Square root'))
+  expect(await screen.findByRole('alert')).toBeVisible()
+  await user.keyboard('{Backspace}{Backspace}2=')
+  expect(requestBody(1)).toEqual({ operation: 'add', a: 5, b: 2 })
+  expect(display().textContent).toBe('7')
+})
+
+test('makes the sign of editable zero visible when entering negative decimals', async () => {
+  const user = setup()
+  fetchMock.mockResolvedValueOnce(Response.json({ result: 0 }))
+  await user.keyboard('0')
+  await user.click(button('Toggle sign'))
+  expect(display().textContent).toBe('-0')
+  await user.keyboard('.5')
+  expect(display().textContent).toBe('-0.5')
+  await user.keyboard('+0.5=')
+  expect(requestBody()).toEqual({ operation: 'add', a: -0.5, b: 0.5 })
+  expect(display().textContent).toBe('0')
+  await user.click(button('Toggle sign'))
+  expect(display().textContent).toBe('0')
 })
 
 test('replaces consecutive operators, ignores incomplete requests and preserves the second operand', async () => {
@@ -154,8 +232,20 @@ test('formats results for display but reuses the original API number', async () 
   await user.keyboard('0.1+0.2=')
   expect(display().textContent).toBe('0.3')
   await user.keyboard('/0.9=')
-  expect(fetchMock.mock.calls[1][1]?.body).toBe(JSON.stringify({ operation: 'divide', a: 0.30000000000000004, b: 0.9 }))
+  expect(requestBody(1)).toEqual({ operation: 'divide', a: 0.30000000000000004, b: 0.9 })
   expect(display().textContent).toBe('0.333333333333')
+})
+
+test('shows the actual reused operand when rounding would make a difference look like zero', async () => {
+  const user = setup()
+  fetchMock.mockResolvedValueOnce(Response.json({ result: 0.30000000000000004 }))
+    .mockResolvedValueOnce(Response.json({ result: 5.551115123125783e-17 }))
+  await user.keyboard('0.1+0.2=')
+  expect(display().textContent).toBe('0.3')
+  await user.keyboard('-0.3=')
+  expect(requestBody(1)).toEqual({ operation: 'subtract', a: 0.30000000000000004, b: 0.3 })
+  expect(screen.getByText('0.30000000000000004 − 0.3 =')).toBeVisible()
+  expect(display().textContent).toBe('5.55111512313e-17')
 })
 
 test('reuses zero, strips negative zero and shortens large results', async () => {
@@ -165,7 +255,7 @@ test('reuses zero, strips negative zero and shortens large results', async () =>
   await user.keyboard('0*5=')
   expect(display().textContent).toBe('0')
   await user.keyboard('+1000000000000000=')
-  expect(fetchMock.mock.calls[1][1]?.body).toContain('"a":0')
+  expect(requestBody(1)).toEqual({ operation: 'add', a: 0, b: 1e15 })
   expect(display().textContent).toBe('1e+15')
 })
 
@@ -213,7 +303,7 @@ test('ignores browser shortcuts and clears an error with Escape', async () => {
   const user = setup()
   fetchMock.mockResolvedValueOnce(new Response('bad response'))
   await user.keyboard('4{Control>}2{/Control}+1=')
-  expect(fetchMock.mock.calls[0][1]?.body).toContain('"a":4')
+  expect(requestBody()).toEqual({ operation: 'add', a: 4, b: 1 })
   expect(await screen.findByRole('alert')).toHaveTextContent('Invalid calculator response')
   await user.keyboard('{Escape}')
   expect(display().textContent).toBe('0')

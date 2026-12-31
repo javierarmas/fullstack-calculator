@@ -14,9 +14,6 @@ export default function ThemeToggle() {
         // A pointer click should leave Enter available for the calculation.
         if (event.detail > 0) event.currentTarget.blur()
       }}
-      onKeyDown={event => {
-        if (event.key === 'Enter') event.stopPropagation()
-      }}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         {dark ? (
